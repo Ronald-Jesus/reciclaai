@@ -374,6 +374,18 @@ describe("Cheguei na máquina", () => {
     expect(screen.getByRole("button", { name: /arraste uma foto aqui/i })).toHaveFocus();
   });
 
+  it("depois do voucher, adicionar de novo mostra a sacola embaixo, sem sumir com o voucher", async () => {
+    await sacolaCom(1, { insercoes: [ACEITO] });
+    fireEvent.click(screen.getByRole("button", { name: /cheguei na máquina/i }));
+    const deposito = screen.getByRole("region", { name: /conferindo na máquina/i });
+    await within(deposito).findByRole("article", { name: /voucher reciclaai/i });
+    expect(screen.queryByRole("region", { name: /sua sacola/i })).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: /adicionar mais um/i }));
+    expect(screen.getByRole("region", { name: /sua sacola/i })).toBeInTheDocument();
+    expect(within(deposito).getByText("RVM-ABC123-DEF456")).toBeInTheDocument();
+  });
+
   it("a máquina pode devolver um item que a lixeira estimou como aceito", async () => {
     await sacolaCom(2, {
       insercoes: [ACEITO, RECUSADO],
