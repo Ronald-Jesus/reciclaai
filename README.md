@@ -8,7 +8,9 @@ O modelo (ResNet18 com *transfer learning*) reconhece 8 classes: **papelão, vid
 
 Antes do classificador, um filtro CLIP zero-shot (`filtro.py`, OpenCLIP ViT-B-32) decide se a foto mostra um resíduo; selfies e ambientes param ali como "não reconhecido" ([ADR-002](docs/adr/ADR-002-ia-em-duas-etapas.md)). Na primeira execução os pesos do CLIP (~600 MB) são baixados para o cache do Hugging Face; sem eles o servidor sobe só com o classificador. Os resultados do treino estão em [`docs/modelo/resultados.md`](docs/modelo/resultados.md).
 
-O projeto é o Projeto Integrador de Engenharia de Software (CEUB, 2026/2), individual até 22/11/2026 e em dupla com Amanda Reis Mendes desde 23/11 (mudança M09 em [A10](docs/gestao/A10-mudancas.md)), feito com apoio de um assistente de IA no desenvolvimento. O trabalho termina em 27/11/2026 e a defesa está marcada para 14/12/2026; os documentos de gestão estão em [`docs/gestao/`](docs/gestao/README.md).
+O projeto é o Projeto Integrador de Engenharia de Software (CEUB, 2026/2), individual até 22/11/2026 e em dupla com Amanda Reis Mendes desde 23/11 (mudança M09 em [A10](docs/gestao/A10-mudancas.md)), feito com apoio de um assistente de IA no desenvolvimento. O trabalho termina em 27/11/2026 e a defesa está marcada para 07/12/2026 (M09); os documentos de gestão estão em [`docs/gestao/`](docs/gestao/README.md).
+
+**Site publicado:** <https://18-225-94-147.sslip.io> (site, Lixeira Pessoal e painel do operador em `/admin`; hospedagem na AWS, seção "Publicação na AWS").
 
 **Protótipo de interface online:** [ronald-jesus.github.io/reciclaai/prototipo](https://ronald-jesus.github.io/reciclaai/prototipo/) · detalhes em [`docs/prototipo/`](docs/prototipo/README.md). A ideia completa está em [`docs/visao-do-produto.md`](docs/visao-do-produto.md) e as etapas em [`docs/plano-de-construcao.md`](docs/plano-de-construcao.md).
 
@@ -94,6 +96,8 @@ RVMs reais não dependem só da câmera. Elas combinam **código de barras** (pa
   - [4. Baixar e organizar o dataset](#4-baixar-e-organizar-o-dataset)
   - [5. Treinar o modelo](#5-treinar-o-modelo)
   - [6. Rodar o front-end](#6-rodar-o-front-end)
+- [Rodar com Docker](#rodar-com-docker)
+- [Publicação na AWS](#publicação-na-aws)
 - [Solução de problemas](#solução-de-problemas)
 
 ## Sobre o projeto
@@ -281,6 +285,22 @@ docker run -d --name reciclaai -p 7860:7860 reciclaai
 
 Abra <http://localhost:7860>. Para parar e remover só este container: `docker rm -f reciclaai`.
 O servidor sobe sem o modo debug do Flask, que só liga com `FLASK_DEBUG=1`.
+
+## Publicação na AWS
+
+O site publicado roda numa máquina virtual AWS EC2 `t3.small` (2 GB de RAM, Ubuntu 24.04, região us-east-2), no plano grátis da AWS, com a mesma imagem Docker desta seção. A IA completa usa cerca de 1 GB de memória; por isso planos de 512 MB não servem. O [Caddy](https://caddyserver.com) faz o HTTPS com certificado grátis no domínio `18-225-94-147.sslip.io`, que aponta para o IP fixo da máquina. O contêiner usa `--restart unless-stopped`: se a máquina reiniciar, o site volta sozinho. A decisão está registrada como mudança M11 em [A10](docs/gestao/A10-mudancas.md).
+
+Para atualizar o site com a versão nova da `develop` (precisa da chave SSH do servidor):
+
+```bash
+ssh -i reciclaai.pem ubuntu@18.225.94.147
+cd /opt/reciclaai && sudo git pull
+sudo docker build -t reciclaai .
+sudo docker rm -f reciclaai
+sudo docker run -d --name reciclaai --restart unless-stopped -p 127.0.0.1:7860:7860 reciclaai
+```
+
+O banco é o SQLite dentro do contêiner ([ADR-003](docs/adr/ADR-003-banco-sqlite.md)): recriar o contêiner zera sessões, vouchers e compartimentos.
 
 ## Solução de problemas
 

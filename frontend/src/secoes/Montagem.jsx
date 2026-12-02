@@ -110,12 +110,6 @@ export default function Montagem() {
       <div className="palco__pin" ref={pinRef}>
         <div className="palco__cena">
           <div className="palco__luz" aria-hidden="true" />
-          {/* Silhueta das peças: o começo não fica vazio. */}
-          {!menosAnimacao && (
-            <div className="palco__svg palco__silhueta" aria-hidden="true">
-              <MaquinaSVG />
-            </div>
-          )}
           <div className="palco__svg palco__maquina">
             {menosAnimacao ? <MaquinaSVG telaLigada /> : <PlayerQuadros progresso={progresso} telaLigada={ligada} />}
           </div>

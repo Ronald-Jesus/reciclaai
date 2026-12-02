@@ -6,7 +6,7 @@
 | [modelo-de-dados.md](modelo-de-dados.md) | Modelo conceitual e físico (sessions, items, vouchers, bins), ER, dicionário, SQLite x PostgreSQL, privacidade |
 | [uml.md](uml.md) | Casos de uso, sequências (analisar foto; depósito e voucher), classes (backend e frontend) e estados da sessão |
 
-Decisões relacionadas: [ADR-001 React servido pelo Flask](../adr/ADR-001-react-servido-pelo-flask.md) · [ADR-002 IA em duas etapas](../adr/ADR-002-ia-em-duas-etapas.md) · ADR-003 PostgreSQL no Neon (`docs/adr/ADR-003-postgresql-neon.md`, issue #52).
+Decisões relacionadas: [ADR-001 React servido pelo Flask](../adr/ADR-001-react-servido-pelo-flask.md) · [ADR-002 IA em duas etapas](../adr/ADR-002-ia-em-duas-etapas.md) · [ADR-003 banco só SQLite](../adr/ADR-003-banco-sqlite.md) (o Neon da #52 foi cortado na M10).
 
 ## Rastreio com os requisitos
 
@@ -25,6 +25,6 @@ As histórias de usuário estão em [../requisitos/historias-de-usuario.md](../r
 | Classes do backend | Regras em `rvm.py`, rotas em `app.py` | código atual |
 | Classes do frontend | Componentes do app | plano, Partes 2, 8, 9, 10 |
 | Estados da sessão | Ciclo sessão e voucher | `rvm.py` |
-| Modelo de dados | Persistência e privacidade (foto não é guardada) | `rvm.py`, plano Parte 12 (#52) |
+| Modelo de dados | Persistência e privacidade (foto não é guardada) | `rvm.py`, [ADR-003](../adr/ADR-003-banco-sqlite.md) |
 
 Convenção: **[existe]** = já no código; **[#N]** = planejado na issue N.

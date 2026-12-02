@@ -163,7 +163,7 @@ no meu celular na defesa.
 - **Dado** o endereço do Hugging Face Spaces, **quando** abro no celular, **então** a câmera pede
   permissão (exige HTTPS) e a análise funciona.
 - **Dado** um merge na `main`, **então** o deploy é automático pelo GitHub Actions.
-- **Dado** um reinício do servidor, **então** os dados no Neon (PostgreSQL) continuam.
+- ~~**Dado** um reinício do servidor, **então** os dados no Neon (PostgreSQL) continuam.~~ Cortado na M10 ([ADR-003](../adr/ADR-003-banco-sqlite.md)): os dados ficam no SQLite e duram enquanto o contêiner existir.
 - **Prioridade:** Must (o objetivo SMART do TAP exige o site publicado) · **Estimativa:** 4 h (#28: 1,5 h; #52: 2,5 h) · **Issues:** #28, #52
 
 ---
@@ -181,7 +181,7 @@ no meu celular na defesa.
 
 ## Justificativa da priorização
 
-- **Must é o que prova a ideia na defesa (14/12/2026):** a IA funcionando de verdade (HU-01 a 03),
+- **Must é o que prova a ideia na defesa (07/12/2026):** a IA funcionando de verdade (HU-01 a 03),
   a regra de que o crédito só nasce na máquina e vira voucher de uso único (HU-04, 07, 08), o mapa
   (HU-05), o site que mostra a máquina por dentro e que funciona sem animação (HU-13) e o site
   publicado em HTTPS (HU-16, exigido pelo objetivo SMART do TAP). Sem qualquer uma delas, o

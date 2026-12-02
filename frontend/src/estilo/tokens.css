@@ -214,7 +214,7 @@
      Tamanhos do M3; display e headline-large crescem com a tela e
      cabem em 360 px.
      --------------------------------------------------------------------- */
-  --md-ref-typeface-brand: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --md-ref-typeface-brand: "Bricolage Grotesque Variable", "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
   --md-ref-typeface-plain: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
   --md-ref-typeface-icon: "Material Symbols Rounded";
 

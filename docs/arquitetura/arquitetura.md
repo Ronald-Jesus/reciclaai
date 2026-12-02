@@ -18,7 +18,6 @@ flowchart TB
     end
 
     hf["Hugging Face Spaces<br/>hospedagem HTTPS (Docker) [#28]"]
-    neon["Neon<br/>PostgreSQL gerenciado [#52]"]
     osm["Serviços OpenStreetMap<br/>OpenFreeMap (tiles)<br/>Overpass / Photon (mercados) [#45]"]
     gh["GitHub<br/>repositório, Actions, Pages (protótipo)"]
 
@@ -27,7 +26,6 @@ flowchart TB
     operador -->|"painel /admin"| sistema
     caixa -->|"informa código do voucher"| sistema
     sistema -->|"executa em"| hf
-    sistema -->|"grava sessões, itens, vouchers, lixeiras"| neon
     sistema -->|"mapa e mercados próximos (do navegador)"| osm
     gh -->|"deploy automático a cada merge na main"| hf
 ```
@@ -53,7 +51,7 @@ flowchart LR
     end
 
     spa["React SPA (Vite)<br/>App, PaginaInicial e LixeiraPessoal [existe, conteúdo provisório]<br/>Captura, Resultado, Sacola, Mapa [#43 #44 #45]"]
-    db[("Banco de dados<br/>SQLite rvm.db (local/testes) [existe]<br/>PostgreSQL Neon (produção) [#52]")]
+    db[("Banco de dados<br/>SQLite rvm.db (local/testes) [existe]<br/>servidor também (ADR-003)")]
     osm["OpenFreeMap / Overpass / Photon [#45]"]
 
     subgraph cicd["CI/CD no GitHub"]
@@ -94,14 +92,14 @@ A regra das duas etapas fica em `filtro.combinar`, usada pelo `app.py` e pelo `s
 |---|---|---|
 | `app.py` (rotas `/` e `/lixeira` via `serve_react()`, `/assets/<nome>`, `/maquina`, `/admin`, `/predict`, `/api/session*`, `/api/admin*`, `/api/vouchers/<code>/redeem`) | existe | Serve o build do React (`frontend/dist`) em `/` e `/lixeira` (503 com aviso se não compilado); a simulação da máquina está em `/maquina` (`templates/maquina.html`) (#38 concluída) |
 | `filtro.py` (CLIP ViT-B-32, `laion2b_s34b_b79k`, limiar 0,5) | existe (ADR-002) | Pesos de ~600 MB baixados na primeira execução; `/api/status` informa `filtro_ready` |
-| `rvm.py` (decide, sessões, voucher, lixeiras, estatísticas) | existe | Hoje só SQLite; camada única de conexão em #52 |
+| `rvm.py` (decide, sessões, voucher, lixeiras, estatísticas) | existe | Só SQLite ([ADR-003](../adr/ADR-003-banco-sqlite.md)) |
 | Modelo ResNet18 (`treino.py`, `scripts/preparar_dataset.py`, `model/reciclaai.pth`) | existe (8 classes, incluindo `organic` e `nao_residuo`); treinado em 08/11/2026, com 93,51% de acurácia no teste ([resultados](../modelo/resultados.md)); o `.pth` fica fora do Git | Issues #15 e #16 fechadas |
 | `POST /predict` com `machine`, `low_confidence`, `nao_reconhecido`; `GET /api/status`; erros 400, 413, 503 | existe (#20, commit `b24ece7`; a issue segue aberta até o pull request) | A falta do modelo devolve 503 com mensagem em JSON; uploads acima de 5 MB devolvem 413 |
 | React SPA (Vite): `App`, `PaginaInicial`, `LixeiraPessoal` | existe (esqueleto, #38) | Conteúdo provisório; compilado para `frontend/dist/` e servido pelo Flask |
 | Componentes `Captura`, `Resultado`, `Sacola`, `Mapa` e seções do site | planejado (#43, #44, #45 e demais) | |
 | Mapa (MapLibre GL, OpenFreeMap) e busca real de mercados (Overpass/Photon), com lista salva de Brasília como reserva | implementado (#45) | Chamado pelo navegador; se a busca falhar, usa a lista local |
-| PostgreSQL no Neon | planejado (#52) | `DATABASE_URL` escolhe o backend |
-| Deploy Hugging Face + Actions | planejado (#28) | Secret `DATABASE_URL` no Space |
+| PostgreSQL no Neon | cortado (M10, [ADR-003](../adr/ADR-003-banco-sqlite.md)) | O banco é só o SQLite `rvm.db` |
+| Publicação com HTTPS | existe (M11): https://18-225-94-147.sslip.io | AWS EC2 t3.small com a imagem Docker; Caddy faz o HTTPS |
 
 ## 3. Implantação
 
@@ -114,18 +112,17 @@ flowchart LR
 
     subgraph hf["Hugging Face Space (Docker, HTTPS)"]
         space["Imagem Docker<br/>Flask + PyTorch + frontend/dist"]
-        secret["Secret DATABASE_URL"]
-        space --- secret
+        sqlite[("SQLite rvm.db<br/>dentro do contêiner")]
+        space --- sqlite
     end
 
-    space -->|"conexão TLS"| neon[("Neon PostgreSQL<br/>plano gratuito")]
     celular["Celular da turma<br/>(câmera exige HTTPS)"] -->|"HTTPS"| space
     main -.->|"docs/prototipo"| pages["GitHub Pages<br/>protótipo estático"]
     local["Notebook (plano B)<br/>flask run + SQLite rvm.db"] -.-> space
 ```
 
 Observações:
-- Testes e desenvolvimento local usam SQLite (`rvm.db`); sem `DATABASE_URL` o servidor cai nele (#52).
+- Testes, desenvolvimento local e o servidor usam SQLite (`rvm.db`). O Neon (#52) foi cortado na M10 ([ADR-003](../adr/ADR-003-banco-sqlite.md)). O diagrama mostra o plano da M02 para o Hugging Face; a publicação real (M11) usa a mesma imagem numa máquina AWS EC2, com o Caddy na frente fazendo o HTTPS.
 - O arquivo do modelo não vai para o Git; o plano de deploy (#28) deve definir como ele chega ao Space (por exemplo, arquivo grande no repositório do Space ou download no build). **Ponto em aberto.**
 - O GitHub Pages hospeda somente o protótipo estático de `docs/prototipo`; não tem backend.
 
@@ -137,7 +134,7 @@ Observações:
 | **Cliente-servidor** | O navegador cuida de apresentação, câmera, sacola e mapa; o servidor cuida de IA, regras e dados |
 | **REST/JSON** | Contrato simples e testável (`/predict`, `/api/session/...`); erros sempre em JSON `{error: ...}` |
 | **SPA React servida pelo Flask** | Habilita React Bits e GSAP; o Vite gera arquivos estáticos simples. Evita CORS e dois deploys (ver ADR-001) |
-| **Banco por `DATABASE_URL`** | SQLite sem instalação nos testes; PostgreSQL com persistência na nuvem (ver ADR-003) |
+| **Banco SQLite** | Um arquivo, sem servidor de banco, conta externa nem segredo; basta para a demonstração (ver [ADR-003](../adr/ADR-003-banco-sqlite.md)) |
 
 ## 5. Atributos de qualidade
 
@@ -146,7 +143,7 @@ Observações:
 | Usabilidade | Resposta do `/predict` com motivo e dica; erros em linguagem clara; SPA com animação de análise e botão cancelar; HTTPS para a câmera funcionar no celular |
 | Manutenibilidade | Regras de negócio isoladas em `rvm.py` (constantes `ACCEPTED`, `REJECT_REASONS`, `MIN_CONFIDENCE`); rotas finas em `app.py`; componentes React pequenos por responsabilidade |
 | Testabilidade | `decide()` é função pura; o modelo é substituível por função falsa nos testes (`tests/test_api.py`, #20); SQLite em testes; Vitest no front; CI roda tudo a cada PR |
-| Portabilidade | Docker no Hugging Face, `flask run` no notebook; `DATABASE_URL` troca o banco sem mudar as funções de `rvm.py` |
+| Portabilidade | Docker no Hugging Face, `flask run` no notebook; o SQLite vem junto, sem configurar banco |
 | Privacidade | A foto é lida na requisição, classificada e descartada: nunca é gravada em disco nem no banco. As miniaturas da sacola ficam só na memória do navegador. O banco guarda apenas material, confiança, valor e horários, sem dados pessoais |
 | Desempenho | ResNet18 leve e CLIP ViT-B-32, carregados uma vez na inicialização; o filtro soma cerca de 0,3 s por foto na CPU, o que atende a demonstração |
 | Confiabilidade | Abaixo de 70% de confiança o item é recusado; o filtro CLIP (etapa 1) recusa selfies e ambientes antes do classificador; mapa cai na lista salva se a busca falhar |
@@ -155,6 +152,6 @@ Observações:
 
 - [ADR-001: React servido pelo Flask](../adr/ADR-001-react-servido-pelo-flask.md) (issue #38)
 - [ADR-002: IA em duas etapas, filtro CLIP antes do classificador](../adr/ADR-002-ia-em-duas-etapas.md)
-- ADR-003: PostgreSQL no Neon com SQLite local, `docs/adr/ADR-003-postgresql-neon.md` (a ser escrito na issue #52)
+- [ADR-003: banco só SQLite, sem o PostgreSQL no Neon](../adr/ADR-003-banco-sqlite.md) (M10, issue #52 cortada)
 
 Ver também: [modelo de dados](modelo-de-dados.md) · [diagramas UML](uml.md) · [índice](README.md).

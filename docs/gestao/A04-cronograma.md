@@ -5,10 +5,11 @@
 > Marco não é entregável (p. 641). Contingência de 30% a 50% (p. 640): ver [A05](A05-estimativas.md).
 >
 > Período de 07/11 a 27/11/2026 para todo o trabalho do projeto, mais o preparo da defesa (28/11 a
-> 13/12), a entrega no AVA em 07/12 e a defesa em 14/12/2026. Cronograma **antecipado pela mudança
+> 06/12) e a entrega no AVA e a defesa em 07/12/2026 (M09). Cronograma **antecipado pela mudança
 > M07** ([A10](A10-mudancas.md), aprovada em 08/11/2026): o trabalho termina em 27/11. A **mudança
 > M08** (aprovada em 12/11/2026) moveu a defesa de 03/12 para 14/12, sem replanejar a linha de base
-> de execução até 27/11: 28/11 a 13/12 ficam como contingência e preparo. Estrutura em fases (iniciação e concepção, planejamento, execução com entregas, entrega e
+> de execução até 27/11. A **mudança M09** (25/11/2026) trouxe a defesa para 07/12, junto com a
+> entrega no AVA: 28/11 a 06/12 ficam como contingência e preparo. Estrutura em fases (iniciação e concepção, planejamento, execução com entregas, entrega e
 > encerramento), com **marcos de duração zero** ao fim de cada fase e de cada iteração,
 > predecessoras explícitas em todas as tarefas e um único recurso: o **Autor do projeto** (o
 > Professor aparece só nas aprovações e na avaliação). Parte 1 e protótipo foram concluídos em
@@ -28,7 +29,7 @@ calendário.
 | 09 a 13/11 (fim do I1) | 9,0 | #8, #14, #15, #16, #20, #39, #40 |
 | 16 a 20/11 (fim do I2) | 12,0 | #17, #24 a #27, #41 a #45 |
 | 23 a 27/11 (I3, fim do trabalho) | 7,5 | #28 a #31, #46, #52 |
-| 30/11 a 14/12 (preparo e defesa) | 5,0 | #32, #33, #34 |
+| 30/11 a 07/12 (preparo e defesa) | 5,0 | #32, #33, #34 |
 | **Total** | **41,5** | |
 
 As 33,5 h que restam depois de 08/11 incluem 5 h de preparo da defesa; as 28,5 h de trabalho até 27/11 somam
@@ -50,9 +51,8 @@ projeto.
 Retorno do professor em 11/11/2026: "projeto bem estruturado… no caminho certo". Nenhuma mudança
 foi pedida.
 
-Se o professor marcar a defesa antes de 14/12, o preparo se comprime na janela que a M07 já
-previa (30/11 a 02/12), que basta para as 5 h. Se a data cair antes de 03/12, aplica-se a ordem de
-cortes de [A05](A05-estimativas.md) e a mudança é registrada em [A10](A10-mudancas.md).
+Com a defesa em 07/12 (M09), o preparo (5 h) cabe entre 01 e 06/12, como mostra a previsão abaixo.
+Qualquer corte segue a ordem de [A05](A05-estimativas.md) e é registrado em [A10](A10-mudancas.md).
 
 ## Previsão em 25/11/2026 (M09)
 
@@ -67,7 +67,12 @@ A linha de base abaixo não muda. Com o atraso de 15 a 24/11 e a defesa em 07/12
 | 05 e 06/12 | #33 e #34 |
 | 07/12 | Entrega no AVA e defesa |
 
-#52, #47 e parte da #48 são candidatas a corte, conforme [A05](A05-estimativas.md); falta decidir.
+O #52 foi cortado na M10 (02/12/2026); #47 e #48 já estavam feitas.
+
+**Situação em 02/12/2026.** #42, #47 e #48 fecharam em 25/11. De 26/11 a 01/12 não houve atividade
+registrada no repositório. Seguem abertas #8, #24 a #31, #46 e #52, além de #32 a #34. O #52 foi
+cortado (M10). A publicação (#28) foi feita em 02/12: publicado em https://18-225-94-147.sslip.io na AWS (EC2 t3.small, 2 GB, us-east-2; plano grátis com créditos), com HTTPS pelo Caddy; mudança M11. Indicadores em
+[A09](A09-status-EVM.md).
 
 ## Gráfico de barras
 
@@ -76,7 +81,7 @@ dias corridos, para que o fim de semana apareça como lacuna.
 
 ```mermaid
 gantt
-  title ReciclaAI - trabalho até 27/11, entrega no AVA em 07/12 e defesa em 14/12/2026
+  title ReciclaAI - trabalho até 27/11, entrega no AVA e defesa em 07/12/2026
   dateFormat YYYY-MM-DD
   axisFormat %d/%m
 
@@ -118,18 +123,17 @@ gantt
   Marco I3 Projeto concluído               :crit, milestone, mi3, 2026-11-27, 0d
 
   section Fase 5 Contingência e defesa
-  Contingência e colchão de calendário     :active, buf, 2026-11-28, 16d
+  Contingência e colchão de calendário     :active, buf, 2026-11-28, 9d
   Slides e roteiro (32)                    :t32, 2026-12-01, 3d
   Estudo para a arguição (33)              :t33, 2026-12-01, 4d
+  Ensaio cronometrado (34)                 :t34, 2026-12-05, 2d
   Marco Entrega no AVA 07/12               :crit, milestone, mava, 2026-12-07, 0d
-  Ensaio cronometrado (34)                 :t34, 2026-12-08, 4d
-  Marco Defesa 14/12                       :crit, milestone, mdef, 2026-12-14, 0d
+  Marco Defesa 07/12                       :crit, milestone, mdef, 2026-12-07, 0d
 ```
 
 Os extras #47 e #48 só entram se sobrar tempo, dentro da janela de 23 a 27/11, e ficam fora da
-linha de base. Os fins de semana (28 e 29/11, 05 e 06/12, 12 e 13/12) ficam livres. O dia 30/11
-fica sem tarefa porque a prova pode cair nele. O #34 são dois ensaios de 30 minutos, um em 08/12 e
-outro em 11/12; a barra cobre o intervalo entre eles.
+linha de base. O dia 30/11 fica sem tarefa (feriado, sem aula). Com a defesa em 07/12 (M09), o #34
+são dois ensaios de 30 minutos em 05 e 06/12; a barra cobre os dois dias.
 
 ## Caminho crítico
 
@@ -152,8 +156,8 @@ Marco Defesa**
 O caminho crítico em horas **não mudou** com a M07 nem com a M08: a rede de precedências é a
 mesma, e o marco acrescentado (entrega no AVA) tem duração zero. Ele termina em **26/11** (release
 #29), e o marco I3, **Projeto concluído**, cai em **27/11/2026**. A folga de calendário é de um dia
-útil antes do marco I3, de dez dias corridos (28/11 a 07/12) antes da entrega no AVA e de dezesseis
-dias corridos (28/11 a 13/12) antes da defesa de 14/12. Antes da M08, eram cinco dias corridos
+útil antes do marco I3 e de dez dias corridos (28/11 a 07/12) antes da entrega no AVA e da defesa,
+ambas em 07/12 (M09). Com a M08 eram dezesseis dias corridos até a defesa; antes dela, cinco
 (28/11 a 02/12) até a defesa de 03/12.
 
 O banco (#52) depende do servidor (#20), porque a camada de acesso está no `rvm.py`, e não do
@@ -210,12 +214,12 @@ Asterisco indica estimativa assumida. Marcos têm duração zero e não são ent
 | #30 | Retomada, ADRs, aceite e lições* | #12 | Autor | 1,5 | 3 | 4,5 | 8 | 26 a 27/11 |
 | #31 | Indicadores finais* | #44 | Autor | 0,5 | 8,5 | 9 | 3,5 | 27/11 |
 | **MI3** | **Marco I3 · Entrega e sustentação (Projeto concluído)** | #29, #46, #30, #31 | Autor / Professor (aprova) | 0 | 12,5 | 12,5 | **0** | 27/11 |
-| **F5** | **Fase 5 · Encerramento e defesa** | MI2 | Autor | | | | | 30/11 a 14/12 (após M08) |
+| **F5** | **Fase 5 · Encerramento e defesa** | MI2 | Autor | | | | | 30/11 a 07/12 (após M09) |
 | #32 | Slides e roteiro* | #44 | Autor | 2 | 8,5 | 10,5 | 1 | 01 a 03/12 |
 | #33 | Estudo para a arguição* | #12 | Autor | 2 | 3 | 5 | 6,5 | 01 a 04/12 |
 | **MAVA** | **Marco Entrega no AVA 07/12 (23:59)** | MI3, #32 | Autor / Professor (recebe) | 0 | 12,5 | 12,5 | **0** | 07/12 |
-| #34 | Ensaio cronometrado* (dois ensaios) | #32, #33 | Autor | 1 | 10,5 | 11,5 | 1 | 08 e 11/12 |
-| **MDEF** | **Marco Defesa 14/12** | MAVA, #34 | Autor / Professor (avalia) | 0 | 12,5 | 12,5 | **0** | 14/12 (ou antes) |
+| #34 | Ensaio cronometrado* (dois ensaios) | #32, #33 | Autor | 1 | 10,5 | 11,5 | 1 | 05 e 06/12 (M09) |
+| **MDEF** | **Marco Defesa 07/12** | MAVA, #34 | Autor / Professor (avalia) | 0 | 12,5 | 12,5 | **0** | 07/12 (M09) |
 
 Soma das estimativas: **41,5 h** (7,5 em I1; 21,5 em I2; 7,5 em I3; 5 em Defesa).
 
@@ -233,14 +237,13 @@ O #14 (rastreabilidade) fecha o I1 em 13/11, depois de #10 e #12.
 - Com uma só pessoa, as tarefas fora do caminho disputam as mesmas horas. A regra é fazer o
   caminho crítico primeiro e encaixar as demais nas folgas.
 - #52, #28 e #29 ficam entre 23 e 26/11, sem início em fim de semana. O release (#29) termina em
-  26/11, **um dia útil antes** do marco de 27/11, onze dias corridos antes da entrega no AVA
-  (07/12) e dezoito antes da defesa (14/12). Com a M07 eram sete dias até a defesa; no plano
-  original, um dia útil. A contingência de escopo continua valendo (ver [A05](A05-estimativas.md)).
+  26/11, **um dia útil antes** do marco de 27/11 e onze dias corridos antes da entrega no AVA e
+  da defesa (07/12, M09). Com a M07 eram sete dias até a defesa; no plano original, um dia útil. A contingência de escopo continua valendo (ver [A05](A05-estimativas.md)).
 - O limite que vale para os artefatos é a entrega no AVA (07/12, 23:59), não a defesa. Um atraso
-  no I3 pode usar a folga até 07/12; depois dessa data só o ensaio (#34) fica para 08 a 11/12.
+  no I3 pode usar a folga até 07/12. Com a defesa no mesmo dia (M09), não há folga depois.
 - #46, #32 e #34 têm folga de 1 h: são os primeiros a monitorar depois do caminho crítico. #32 e
-  #34 contam ainda com o colchão de 28/11 a 13/12. O #32 fica cedo (01 a 03/12) para que os slides
-  entrem na entrega do AVA e estejam prontos se o professor marcar a defesa antes de 14/12.
+  #34 contam ainda com o colchão de 28/11 a 06/12. O #32 fica cedo (01 a 03/12) para que os slides
+  entrem na entrega do AVA e estejam prontos para a defesa de 07/12.
 - A semana de 16 a 20/11 concentra 12 h (a maior carga). Se #17 e #24 a #27 escorregarem, podem ir
   para 23 a 25/11 sem afetar o caminho crítico, usando as folgas.
 - O peso do mapa (#45) mostra o efeito da mudança M05 ([A10](A10-mudancas.md)): incluir a busca

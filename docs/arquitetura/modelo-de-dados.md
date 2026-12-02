@@ -1,6 +1,6 @@
 # Modelo de dados
 
-Extraído de `rvm.py` (`init_db`). São quatro tabelas, todas já existentes no SQLite (`rvm.db`). A migração para PostgreSQL (Neon) é a issue #52; as diferenças a tratar estão na seção 5.
+Extraído de `rvm.py` (`init_db`). São quatro tabelas, todas já existentes no SQLite (`rvm.db`). A migração para PostgreSQL (Neon, issue #52) foi cortada na M10 ([ADR-003](../adr/ADR-003-banco-sqlite.md)); as diferenças que ela trataria ficam registradas na seção 5.
 
 ## 1. Modelo conceitual
 
@@ -107,7 +107,7 @@ Observações do código:
 
 Regra derivada: lixeira cheia quando `count >= capacity`; aviso ao operador a partir de 85% (`FULL_WARNING_PCT`).
 
-## 5. SQLite x PostgreSQL (a tratar na issue #52)
+## 5. SQLite x PostgreSQL (registro; a #52 foi cortada na M10)
 
 | Tema | SQLite (hoje) | PostgreSQL (Neon) | Ação |
 |---|---|---|---|
@@ -130,14 +130,14 @@ Regra derivada: lixeira cheia quando `count >= capacity`; aviso ao operador a pa
 1. **`NUMERIC(10,2)`** nas colunas `sessions.total`, `items.value` e `vouchers.amount` do PostgreSQL: aritmética decimal exata e dois dígitos garantidos pelo banco.
 2. Alternativa mais simples de portar entre os dois bancos: **inteiro em centavos** (`value_cents`), que funciona igual no SQLite e no PostgreSQL; a conversão para R$ acontece só na apresentação.
 
-A escolha final cabe ao ADR-003. Em qualquer caso, `Decision.value` e `ACCEPTED[...]["value"]` em `float` devem virar `Decimal` ou centavos para não reintroduzir o erro na camada de regras.
+O [ADR-003](../adr/ADR-003-banco-sqlite.md) ficou com o SQLite. Mesmo assim, `Decision.value` e `ACCEPTED[...]["value"]` em `float` devem virar `Decimal` ou centavos para não reintroduzir o erro na camada de regras.
 
 ## 6. Retenção e privacidade
 
 - **Nenhuma imagem é armazenada.** A foto enviada ao `/predict` ou ao `/api/session/<id>/insert` é lida em memória, classificada e descartada. Só ficam no banco o material previsto, a confiança, o valor, o motivo e horários.
 - Não há nome, e-mail, telefone, CPF nem identificador de dispositivo. O `session_id` e o `code` são tokens aleatórios sem ligação com uma pessoa.
 - As miniaturas da sacola do app existem apenas na memória do navegador até o depósito.
-- Retenção sugerida para a demonstração: manter as tabelas enquanto o Neon gratuito comportar; não há rotina de expurgo hoje. Se o projeto evoluir, definir prazo para apagar `items` e sessões antigas (por exemplo, 12 meses) mantendo agregados em `stats`.
+- Retenção sugerida para a demonstração: manter as tabelas enquanto o arquivo `rvm.db` existir; não há rotina de expurgo hoje. Se o projeto evoluir, definir prazo para apagar `items` e sessões antigas (por exemplo, 12 meses) mantendo agregados em `stats`.
 - O voucher é um segredo de curta duração: `redeem_voucher` impede o uso duplo gravando `redeemed_at`.
 
 Ver também: [arquitetura](arquitetura.md) · [UML](uml.md) · [índice](README.md).

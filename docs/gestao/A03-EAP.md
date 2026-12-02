@@ -89,7 +89,7 @@ flowchart LR
 | 6.2 | Fluxo de branches e registro de defeitos | #24, #25 | PR por issue; defeitos como issues | Autor |
 | 6.3 | Heurísticas de Nielsen | #46 | 10 heurísticas com print e arquivo | Autor |
 | 7 | Entrega e sustentação | | Site no ar e release | Autor |
-| 7.1 | Banco PostgreSQL (Neon) com SQLite local | #52 | Dados sobrevivem a reinícios | Autor |
+| 7.1 | ~~Banco PostgreSQL (Neon) com SQLite local~~ (cortado na M10) | #52 | Dados sobrevivem a reinícios | Autor |
 | 7.2 | Publicação online | #28 | URL HTTPS acessível a terceiros | Autor |
 | 7.3 | Release v1.0 | #29 | Tag v1.0 na `main` com notas | Autor |
 | 7.4 | Retomada, ADRs, aceite e lições | #30 | Outra pessoa sobe o sistema pelo README | Autor |

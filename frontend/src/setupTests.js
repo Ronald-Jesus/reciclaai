@@ -16,7 +16,7 @@ if (!window.matchMedia) {
 
 // Lenis precisa de layout real; nos testes é substituído por um duplo.
 vi.mock("lenis", () => ({
-  default: vi.fn().mockImplementation(() => ({ on: vi.fn(), raf: vi.fn(), destroy: vi.fn() })),
+  default: vi.fn().mockImplementation(() => ({ on: vi.fn(), raf: vi.fn(), destroy: vi.fn(), scrollTo: vi.fn() })),
 }));
 
 // MapLibre precisa de WebGL; nos testes é substituído por um duplo.

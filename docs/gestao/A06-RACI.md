@@ -34,7 +34,7 @@ turma testa a subpágina e dá retorno.
 | Testes automatizados e pipeline | #21 #22 #23 | A/R | I | | 1 |
 | Fluxo de branches e registro de defeitos | #24 #25 | A/R | I | C | 1 |
 | Heurísticas de Nielsen | #46 | R | A | C | 1 |
-| Banco de dados (Neon) | #52 | A/R | I | | 1 |
+| ~~Banco de dados (Neon)~~ (cortado na M10) | #52 | A/R | I | | 1 |
 | Publicação online e release v1.0 | #28 #29 | R | A | I | 1 |
 | Retomada, ADRs, aceite e lições aprendidas | #30 | R | A | C | 1 |
 | Slides e roteiro da apresentação | #32 | R | A | | 1 |

@@ -17,8 +17,7 @@ explica o sistema e uma demonstração onde a IA do projeto funciona de verdade.
 
 ## 2. Público
 
-- **Quem realmente avalia:** o professor e a banca da defesa (14/12/2026, ou antes se o professor
-  marcar). Precisam sair convencidos de que a ideia é boa, de que entendem como a máquina foi projetada e de que a IA
+- **Quem realmente avalia:** o professor e a banca da defesa (07/12/2026, mudança M09). Precisam sair convencidos de que a ideia é boa, de que entendem como a máquina foi projetada e de que a IA
   funciona.
 - **Público dentro da história do site:** locais que instalariam a máquina (supermercados,
   condomínios, escolas e universidades, eventos) e as pessoas que devolvem embalagens.
@@ -48,7 +47,7 @@ explica o sistema e uma demonstração onde a IA do projeto funciona de verdade.
 ## 4. Restrições
 
 - **Prazo:** trabalho concluído em 27/11/2026, entrega dos artefatos no AVA até 07/12/2026 e
-  defesa em 14/12/2026. Projeto individual, com cerca de 10 h de trabalho por semana, com apoio de um assistente de IA no desenvolvimento.
+  defesa em 07/12/2026 (M09). Projeto individual até 22/11/2026 e em dupla desde 23/11 (M09), com cerca de 10 h de trabalho por semana, com apoio de um assistente de IA no desenvolvimento.
 - **Processo:** construção em etapas pequenas. Cada etapa é revisada, aprovada e enviada
   ao GitHub pela branch develop, com um pull request para a main ao fim de cada issue, formando o histórico de construção que a rubrica avalia.
 - **Rubrica:** o site faz parte do MVP. Também valem BPMN, requisitos com MoSCoW, UML, testes no
@@ -177,7 +176,7 @@ O objetivo é a pessoa **sentir que está funcionando de verdade**.
 | Vista da máquina | Vídeo gerado por IA convertido em cerca de 120 quadros WebP (`frontend/public/maquina/frames/`), desenhados num `<canvas>` pelo progresso da rolagem, sobre palco escuro | Vista explodida fotorrealista, como nas páginas de produto da Apple; o progresso do GSAP escolhe o quadro |
 | Alternativa da máquina | SVG 2D desenhado para o projeto, uma camada por peça | Entra quando os quadros faltam e é a base para menos animação; leve e nítido em qualquer tela |
 | Hospedagem | **Hugging Face Spaces** (Docker), com URL HTTPS pública; deploy automático pelo GitHub Actions a cada merge na `main` | A turma testa pelo celular, e a câmera exige HTTPS |
-| Banco de dados | **PostgreSQL no Neon** (plano gratuito) em produção; **SQLite** localmente e nos testes; a variável `DATABASE_URL` escolhe | Dados persistentes e compartilhados no ar, sem complicar o desenvolvimento local |
+| Banco de dados | **SQLite** em todos os ambientes desde a M10 ([ADR-003](adr/ADR-003-banco-sqlite.md)). Plano original: **PostgreSQL no Neon** (plano gratuito) em produção; **SQLite** localmente e nos testes; a variável `DATABASE_URL` escolhe | Dados persistentes e compartilhados no ar, sem complicar o desenvolvimento local |
 
 A troca para React é uma mudança de arquitetura e será registrada num ADR.
 
@@ -187,7 +186,7 @@ A troca para React é uma mudança de arquitetura e será registrada num ADR.
   Docker, issue #28), com deploy automático pelo GitHub Actions a cada merge na `main`, para o
   professor e a turma abrirem no próprio celular e a câmera funcionar, porque navegadores só
   liberam a câmera em HTTPS. **Plano B:** rodar no notebook (localhost), com a câmera do notebook.
-- **Banco de dados:** em produção é o **PostgreSQL do Neon** (plano gratuito), persistente e
+- **Banco de dados:** desde a M10 é só **SQLite** ([ADR-003](adr/ADR-003-banco-sqlite.md)). O plano original era, em produção, o **PostgreSQL do Neon** (plano gratuito), persistente e
   compartilhado, com a URL guardada no secret `DATABASE_URL`. Localmente e nos testes continua o
   **SQLite** (`rvm.db`). Sem `DATABASE_URL`, o servidor usa SQLite (issue #52).
 - **O modelo ainda não está treinado nesta cópia** (`model/` e `dataset/` ficam fora do Git). O
