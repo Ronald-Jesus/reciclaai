@@ -17,8 +17,7 @@ explica o sistema e uma demonstração onde a IA do projeto funciona de verdade.
 
 ## 2. Público
 
-- **Quem realmente avalia:** o professor e a banca da defesa (14/12/2026, ou antes se o professor
-  marcar). Precisam sair convencidos de que a ideia é boa, de que entendem como a máquina foi projetada e de que a IA
+- **Quem realmente avalia:** o professor e a banca da defesa (07/12/2026, mudança M09). Precisam sair convencidos de que a ideia é boa, de que entendem como a máquina foi projetada e de que a IA
   funciona.
 - **Público dentro da história do site:** locais que instalariam a máquina (supermercados,
   condomínios, escolas e universidades, eventos) e as pessoas que devolvem embalagens.
@@ -48,7 +47,7 @@ explica o sistema e uma demonstração onde a IA do projeto funciona de verdade.
 ## 4. Restrições
 
 - **Prazo:** trabalho concluído em 27/11/2026, entrega dos artefatos no AVA até 07/12/2026 e
-  defesa em 14/12/2026. Projeto individual, com cerca de 10 h de trabalho por semana, com apoio de um assistente de IA no desenvolvimento.
+  defesa em 07/12/2026 (M09). Projeto individual até 22/11/2026 e em dupla desde 23/11 (M09), com cerca de 10 h de trabalho por semana, com apoio de um assistente de IA no desenvolvimento.
 - **Processo:** construção em etapas pequenas. Cada etapa é revisada, aprovada e enviada
   ao GitHub pela branch develop, com um pull request para a main ao fim de cada issue, formando o histórico de construção que a rubrica avalia.
 - **Rubrica:** o site faz parte do MVP. Também valem BPMN, requisitos com MoSCoW, UML, testes no

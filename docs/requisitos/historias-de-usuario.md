@@ -181,7 +181,7 @@ no meu celular na defesa.
 
 ## Justificativa da priorização
 
-- **Must é o que prova a ideia na defesa (14/12/2026):** a IA funcionando de verdade (HU-01 a 03),
+- **Must é o que prova a ideia na defesa (07/12/2026):** a IA funcionando de verdade (HU-01 a 03),
   a regra de que o crédito só nasce na máquina e vira voucher de uso único (HU-04, 07, 08), o mapa
   (HU-05), o site que mostra a máquina por dentro e que funciona sem animação (HU-13) e o site
   publicado em HTTPS (HU-16, exigido pelo objetivo SMART do TAP). Sem qualquer uma delas, o
