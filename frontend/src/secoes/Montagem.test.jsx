@@ -57,8 +57,8 @@ describe("Montagem da máquina", () => {
     expect(gatilho.trigger).toBe(container.querySelector(".palco__pin"));
     expect(screen.getByText("0 de 9 peças")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Role para montar" })).toBeInTheDocument();
-    expect(container.querySelectorAll(".palco__silhueta [data-peca]")).toHaveLength(9);
-    expect(container.querySelector(".palco__silhueta")).toHaveAttribute("aria-hidden", "true");
+    // Sem silhueta: as peças só aparecem ao rolar (surpresa).
+    expect(container.querySelector(".palco__silhueta")).toBeNull();
     expect(screen.getByRole("list").closest(".palco__lista")).toHaveClass("sr-only");
   });
 
