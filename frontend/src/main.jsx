@@ -1,3 +1,9 @@
+// Fontes dentro do site: funcionam mesmo em rede que bloqueia o Google Fonts.
+import "@fontsource-variable/bricolage-grotesque/opsz.css";
+import "@fontsource/atkinson-hyperlegible-next/400.css";
+import "@fontsource/atkinson-hyperlegible-next/400-italic.css";
+import "@fontsource/atkinson-hyperlegible-next/700.css";
+import "material-symbols/rounded.css";
 import "./estilo/tokens.css";
 import "./estilo/componentes.css";
 import "./estilo/base.css";
