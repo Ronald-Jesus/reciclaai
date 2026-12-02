@@ -125,9 +125,7 @@ Ficam fora do Git: `venv/`, `model/`, `dataset/`, `dataset_raw/`, `frontend/node
 |---|---|
 | [ADR-001](adr/ADR-001-react-servido-pelo-flask.md) | React (Vite) compilado e servido pelo próprio Flask: um servidor, um endereço, sem CORS |
 | [ADR-002](adr/ADR-002-ia-em-duas-etapas.md) | IA em 2 etapas: filtro CLIP antes do classificador v1, porque retreinar (v2 e v3) ensinou atalhos |
-
-O [A10](gestao/A10-mudancas.md) (M02) cita um ADR-003 sobre hospedagem e banco. Esse arquivo não
-existe em `docs/adr/`.
+| [ADR-003](adr/ADR-003-banco-sqlite.md) | Banco só SQLite: o PostgreSQL no Neon (#52) foi cortado na M10 |
 
 ## 9. Como trabalhar no repositório
 
@@ -140,7 +138,7 @@ verde. Detalhes e exemplos em [fluxo-git.md](gestao/fluxo-git.md).
 |---|---|---|
 | Publicar o site em HTTPS | #28 | Sem decisão: Hugging Face com Docker exige o plano PRO (US$ 9 por mês); a alternativa é o PC do autor com túnel da Cloudflare |
 | Release v1.0 do sistema | #29 | Só existe a pré-release `modelo-v1`, com o modelo |
-| Banco PostgreSQL (Neon) com SQLite local | #52 | Proposta de corte, sem decisão. Hoje só há SQLite; `DATABASE_URL` não está implementado |
+| Banco PostgreSQL (Neon) com SQLite local | #52 | Cortado na M10 ([ADR-003](adr/ADR-003-banco-sqlite.md)). O sistema usa só SQLite |
 | Heurísticas de Nielsen | #46 | Aberta |
 | Linha do tempo da jornada e fichas do caderno | #8, #27 | Aberta |
 | Registro de defeitos | #25 | Defeitos registrados em #61 a #65; issue ainda aberta |

@@ -62,7 +62,7 @@ Esse colchão soma-se à reserva de 4 h por corte de escopo. Com a M09 não há 
 entrega: slides, estudo e ensaio (#32 a #34) precisam caber até 06/12. Antes da M08, o colchão era
 de 28/11 a 02/12 (três dias úteis). Assim, a contingência é de escopo **e** de calendário
 ([A04](A04-cronograma.md), [A10](A10-mudancas.md), M07, M08 e M09). Em 02/12 o gatilho de corte
-disparou (IDP de 0,81 em S2 e 0,68 em S3, [A09](A09-status-EVM.md)); a decisão sobre o corte do #52
+disparou (IDP de 0,81 em S2 e 0,68 em S3, [A09](A09-status-EVM.md)); o corte do #52 foi decidido na M10, em 02/12/2026; antes disso, a decisão
 está pendente com os autores.
 
 ## Cone da incerteza

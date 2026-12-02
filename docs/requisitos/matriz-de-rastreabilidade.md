@@ -56,17 +56,17 @@ Sobre o treino do modelo (#15, #16 e #17, fechadas): `split_dataset.py`, `treino
 
 | RNF | Como é verificado | Issue | Status |
 |---|---|---|---|
-| RNF-01 Nielsen | Documento `docs/heuristicas-nielsen.md` com prints e arquivos; checklist das 10 heurísticas (#46). O arquivo não existe em 02/12/2026 | #46 | Planejado |
-| RNF-02 Mensagens claras | Testes de API com o texto da mensagem (`test_upload_acima_de_5mb_da_413`, `test_arquivo_que_nao_e_imagem_da_400`, `test_sem_modelo_da_503_com_mensagem`); `Captura.test.jsx` › "mensagens de 400 e 413 vêm do servidor; erro de rede tem texto próprio"; `validarArquivo.test.js` › "recusa HEIC do iPhone dizendo o que fazer"; falta o checklist de Nielsen (#46) | #20, #43, #46 | Em andamento |
+| RNF-01 Nielsen | [Avaliação heurística](../heuristicas-nielsen.md) de 02/12/2026: as 10 heurísticas com local, print (`docs/prints/`) e arquivo do código; 3 problemas registrados (P1 e P2 pequenos, P3 cosmético) | #46 | Implementado |
+| RNF-02 Mensagens claras | Testes de API com o texto da mensagem (`test_upload_acima_de_5mb_da_413`, `test_arquivo_que_nao_e_imagem_da_400`, `test_sem_modelo_da_503_com_mensagem`); `Captura.test.jsx` › "mensagens de 400 e 413 vêm do servidor; erro de rede tem texto próprio"; `validarArquivo.test.js` › "recusa HEIC do iPhone dizendo o que fazer"; H9 da [avaliação heurística](../heuristicas-nielsen.md) | #20, #43, #46 | Implementado |
 | RNF-03 Cor por material | `materiais.test.js` › "todo material tem cor e lixeira", "todo material tem a tag do sistema (rc-tag)"; `LixeiraPessoal.test.jsx` › "sacola: item com tag e valor; vazia com ícone; Fotografar mais volta para a captura" | #39, #44 | Implementado |
 | RNF-04 `prefers-reduced-motion` | `useMenosAnimacao.test.jsx`, `useRolagemSuave.test.jsx`, `FundoVanta.test.jsx`; `Montagem.test.jsx` › "com menos animação mostra a máquina pronta (SVG) e a lista das 9 peças"; testes "com menos animação" em `Painel`, `ParaQuem`, `Simulador`, `Problema`, `Fechamento`, `PaginaInicial` e `Captura` | #39, #40, #42, #48 | Implementado |
 | RNF-05 Teclado, alt e contraste | `Topo.test.jsx` (Esc, foco, pular ao conteúdo, `aria-current`); `ParaQuem.test.jsx` › "setas, Home e End trocam a aba e movem o foco"; `LixeiraPessoal.test.jsx` › "o foco vai para o resultado e depois volta para a área da foto"; falta o checklist de Nielsen (#46) e o Lighthouse na página publicada (#28) | #28, #46 | Em andamento |
 | RNF-06 Desempenho no celular | `Captura.test.jsx` › "cancelar interrompe a análise", "analisando: textos se alternam, com mira e barra de progresso"; `FundoVanta.test.jsx` › "Vanta não é criado em tela pequena"; falta o Lighthouse (#28) e o teste manual no celular | #28, #42, #43 | Em andamento |
 | RNF-07 Fotos não gravadas | `test_predict_nao_gera_credito` (`/predict` lê a imagem na memória e não grava); `Captura.test.jsx` › "desmontar revoga a URL da foto"; revisão de PR | #20, #43, #47 | Implementado |
 | RNF-08 Upload de 5 MB e voucher de uso único | `test_upload_acima_de_5mb_da_413`, `test_arquivo_que_nao_e_imagem_da_400`, `test_voucher_so_resgata_uma_vez`, `test_voucher_resgatado_duas_vezes_falha_na_segunda`; `test_path_traversal_nao_vaza_arquivos` | #20, #21 | Implementado |
-| RNF-09 Segredos em secrets | Hoje não há segredo no código nem no deploy. Depende do banco (#52) e da publicação (#28), ambos sem decisão | #52, #28 | Planejado |
+| RNF-09 Segredos em secrets | Não há segredo no código nem no deploy. Com o Neon cortado (M10), o único segredo previsto (`DATABASE_URL`) deixou de existir. Depende só da publicação (#28) | #28 | Planejado |
 | RNF-10 Ambiente reproduzível | `requirements.txt` com versões fixas; o pipeline instala do zero; `Dockerfile`; [roteiro de retomada](../retomada.md) | #23, #30 | Implementado |
-| RNF-11 SQLite e PostgreSQL | Testes de `rvm.py` com SQLite temporário (`tests/conftest.py`); PostgreSQL (`DATABASE_URL`) não implementado, #52 é proposta de corte | #52 | Em andamento |
+| RNF-11 SQLite e PostgreSQL | Cortado na M10 ([ADR-003](../adr/ADR-003-banco-sqlite.md)): só SQLite, testado com banco temporário (`tests/conftest.py`) | #52 | Cortado |
 | RNF-12 Testes no pipeline | `.github/workflows/testes.yml` roda pytest (com `--cov-fail-under=70`) e Vitest a cada push e PR; todos os PRs de #51 a #66 com CI verde ([fluxo-git.md](../gestao/fluxo-git.md)) | #22 | Implementado |
 | RNF-13 HTTPS e deploy | `Dockerfile` roda em `http://localhost:7860`; publicação em HTTPS sem decisão (Hugging Face PRO ou PC do autor com túnel da Cloudflare) | #28 | Planejado |
 | RNF-14 Créditos e licenças | `creditos.test.js` › "toda foto tem texto alternativo e crédito"; `Rodape.test.jsx` › "mostra as fontes dos números com link"; revisão de PR (sem marcas) | #40, #41 | Implementado |
@@ -75,9 +75,10 @@ Sobre o treino do modelo (#15, #16 e #17, fechadas): `split_dataset.py`, `treino
 
 | Status | RF | RNF |
 |---|---|---|
-| Implementado | 18 (RF-01 a RF-18) | 7 (RNF-03, RNF-04, RNF-07, RNF-08, RNF-10, RNF-12, RNF-14) |
-| Em andamento | 0 | 4 (RNF-02, RNF-05, RNF-06, RNF-11) |
-| Planejado | 0 | 3 (RNF-01, RNF-09, RNF-13) |
+| Implementado | 18 (RF-01 a RF-18) | 9 (RNF-01, RNF-02, RNF-03, RNF-04, RNF-07, RNF-08, RNF-10, RNF-12, RNF-14) |
+| Em andamento | 0 | 2 (RNF-05, RNF-06) |
+| Planejado | 0 | 2 (RNF-09, RNF-13) |
+| Cortado | 0 | 1 (RNF-11, M10) |
 | **Total** | **18** | **14** |
 
 Contagem em 02/12/2026: 119 testes pytest (cobertura de 97% em `app.py` e `rvm.py`) e 175 testes
@@ -87,7 +88,7 @@ Vitest, todos passando.
 
 - RNF-01 e RNF-05 (checklist de usabilidade e acessibilidade): #46.
 - RNF-05, RNF-06 e RNF-13 (Lighthouse, celular e HTTPS): #28, sem decisão sobre onde publicar.
-- RNF-09 e RNF-11 (secrets e PostgreSQL): #52, proposta de corte.
+- RNF-11 (PostgreSQL): cortado na M10. RNF-09 (secrets): depende da publicação (#28).
 
 As lacunas da versão de 12/11 (telas da lixeira, sacola, mapa, depósito, montagem, simulador,
 voucher inexistente, painel e esvaziamento) foram fechadas por #41 a #48 e pelos testes de API do

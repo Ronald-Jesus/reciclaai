@@ -78,7 +78,7 @@ Toda segunda-feira, no início do bloco de trabalho (cerca de 20 minutos):
 | 3 | 23/11/2026 | sem registro | sem registro |
 | 3 | 25/11/2026 | R1, R8, R12; entra o R15 (M09) | Defesa em 07/12 e previsão de término em 04/12 ([A10](A10-mudancas.md), M09) |
 | 4 | 30/11/2026 | sem registro (feriado) | sem registro |
-| 4 | 02/12/2026 | Todos (ver "Situação em 02/12/2026") | Gatilho do R1 disparado; corte do #52 e local de publicação (#28) ficam para decisão dos autores |
+| 4 | 02/12/2026 | Todos (ver "Situação em 02/12/2026") | Gatilho do R1 disparado; local de publicação (#28) fica para decisão dos autores; o #52 foi cortado na M10, em 02/12 |
 | 5 | 07/12/2026 | | |
 
 As revisões de 09, 16 e 23/11 não deixaram registro no repositório. O ritual semanal não foi
@@ -94,7 +94,7 @@ cumprido nessas semanas.
 | R4 | Controlado no local. A imagem Docker roda em `http://localhost:7860`. Tamanho da imagem: sem registro | `Dockerfile`; PR #59 | Depende da decisão sobre a publicação (R7) |
 | R5 | Controlado. Overpass instável virou DEF-04 (#64); busca cai no Photon e depois na lista salva | `frontend/src/lixeira/mercados.test.js` | Nenhum |
 | R6 | **Ocorreu; plano B em uso.** Os quadros do vídeo não foram publicados; a montagem usa o SVG em camadas | Commit `37067c9` (PR #66); `frontend/src/maquina/PlayerQuadros.test.jsx` | Nenhum |
-| R7 | **Ocorreu para o Hugging Face.** Spaces com Docker passou a exigir o plano PRO (US$ 9 por mês). Neon (#52) não foi configurado | #28 e #52 abertas | Decidir entre Hugging Face PRO e o PC do autor com túnel da Cloudflare. Pendente |
+| R7 | **Ocorreu para o Hugging Face.** Spaces com Docker passou a exigir o plano PRO (US$ 9 por mês). Neon (#52) cortado na M10 ([ADR-003](../adr/ADR-003-banco-sqlite.md)) | #28 aberta; #52 fechada | Decidir entre Hugging Face PRO e o PC do autor com túnel da Cloudflare. Pendente |
 | R8 | Aberto. Nenhum ensaio registrado | #33 e #34 abertas | Estudo e dois ensaios até 06/12 |
 | R9 | Não disparou: os extras #47 e #48 começaram depois de #44 e #45 fecharem (13 e 14/11). Mas fecharam em 25/11 com #28, #29 e #52 ainda abertas | Datas das issues | Nenhum extra novo até a entrega |
 | R10 | Aberto. Sem endereço público em HTTPS, a câmera só funciona em `localhost` | #28 aberta | Testar a câmera no celular no ensaio, depois da decisão sobre a publicação |

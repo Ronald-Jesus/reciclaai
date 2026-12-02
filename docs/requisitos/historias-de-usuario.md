@@ -163,7 +163,7 @@ no meu celular na defesa.
 - **Dado** o endereço do Hugging Face Spaces, **quando** abro no celular, **então** a câmera pede
   permissão (exige HTTPS) e a análise funciona.
 - **Dado** um merge na `main`, **então** o deploy é automático pelo GitHub Actions.
-- **Dado** um reinício do servidor, **então** os dados no Neon (PostgreSQL) continuam.
+- ~~**Dado** um reinício do servidor, **então** os dados no Neon (PostgreSQL) continuam.~~ Cortado na M10 ([ADR-003](../adr/ADR-003-banco-sqlite.md)): os dados ficam no SQLite e duram enquanto o contêiner existir.
 - **Prioridade:** Must (o objetivo SMART do TAP exige o site publicado) · **Estimativa:** 4 h (#28: 1,5 h; #52: 2,5 h) · **Issues:** #28, #52
 
 ---

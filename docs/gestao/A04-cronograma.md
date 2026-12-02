@@ -67,7 +67,7 @@ A linha de base abaixo não muda. Com o atraso de 15 a 24/11 e a defesa em 07/12
 | 05 e 06/12 | #33 e #34 |
 | 07/12 | Entrega no AVA e defesa |
 
-#52, #47 e parte da #48 são candidatas a corte, conforme [A05](A05-estimativas.md); falta decidir.
+O #52 foi cortado na M10 (02/12/2026); #47 e #48 já estavam feitas.
 
 **Situação em 02/12/2026.** #42, #47 e #48 fecharam em 25/11. De 26/11 a 01/12 não houve atividade
 registrada no repositório. Seguem abertas #8, #24 a #31, #46 e #52, além de #32 a #34. O #52 é a

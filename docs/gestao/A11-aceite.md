@@ -13,7 +13,7 @@
 | Acurácia de pelo menos 80% em fotos reais | [resultados.md](../modelo/resultados.md); #16 e #17 fechadas | **Parcial.** Teste interno: 93,51%. Fotos reais do autor com a IA em 2 etapas: 12 de 16 (75%); 13 de 16 (81,3%) contando "não reconhecido" como resposta segura | Autores |
 | Site e subpágina publicados em HTTPS | URL pública (#28) | **Pendente, sem decisão.** O Docker roda em `http://localhost:7860`; falta escolher onde publicar | Autores |
 | Release final publicado | Tag v1.0, URL e notas de versão (#29) | **Parcial.** Existe a pré-release [`modelo-v1`](https://github.com/Ronald-Jesus/reciclaai/releases/tag/modelo-v1) (25/11), só com o modelo e o SHA-256. A v1.0 do sistema não existe | Autores |
-| Arquivos de configuração e instalação | [README](../../README.md), `requirements.txt` com versões fixas, `Dockerfile` | **Entregue.** `DATABASE_URL` não existe porque o banco Neon (#52) não foi feito | Autores |
+| Arquivos de configuração e instalação | [README](../../README.md), `requirements.txt` com versões fixas, `Dockerfile` | **Entregue.** `DATABASE_URL` não existe porque o banco Neon (#52) foi cortado na M10 e não foi feito | Autores |
 | Testes automatizados no pipeline | `.github/workflows/testes.yml`; PRs #51 a #66 com CI verde | **Entregue.** 119 testes pytest (cobertura de 97% em `app.py` e `rvm.py`) e 175 Vitest, todos passando em 02/12/2026 | Autores |
 | Defeitos registrados | Issues #61 a #65 e [defeitos-encontrados.md](../qualidade/defeitos-encontrados.md) | **Entregue.** A issue #25 segue aberta | Amanda Reis Mendes |
 | Roteiro de retomada | [retomada.md](../retomada.md) | **Entregue** em 02/12/2026 | Autores |
@@ -43,7 +43,7 @@
 
 - Publicação em HTTPS (#28): Hugging Face com Docker no plano PRO (US$ 9 por mês) ou PC do autor
   com túnel da Cloudflare. Decisão dos autores.
-- Banco Neon (#52): proposta de corte. Decisão dos autores.
+- Banco Neon (#52): cortado na M10, em 02/12/2026 ([ADR-003](../adr/ADR-003-banco-sqlite.md)).
 - Release v1.0 (#29), heurísticas de Nielsen (#46), linha do tempo e fichas (#8, #27).
 - Teste de retomada por outra pessoa (#30).
 - Slides, estudo e ensaio (#32, #33, #34).

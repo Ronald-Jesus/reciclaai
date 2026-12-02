@@ -176,7 +176,7 @@ O objetivo é a pessoa **sentir que está funcionando de verdade**.
 | Vista da máquina | Vídeo gerado por IA convertido em cerca de 120 quadros WebP (`frontend/public/maquina/frames/`), desenhados num `<canvas>` pelo progresso da rolagem, sobre palco escuro | Vista explodida fotorrealista, como nas páginas de produto da Apple; o progresso do GSAP escolhe o quadro |
 | Alternativa da máquina | SVG 2D desenhado para o projeto, uma camada por peça | Entra quando os quadros faltam e é a base para menos animação; leve e nítido em qualquer tela |
 | Hospedagem | **Hugging Face Spaces** (Docker), com URL HTTPS pública; deploy automático pelo GitHub Actions a cada merge na `main` | A turma testa pelo celular, e a câmera exige HTTPS |
-| Banco de dados | **PostgreSQL no Neon** (plano gratuito) em produção; **SQLite** localmente e nos testes; a variável `DATABASE_URL` escolhe | Dados persistentes e compartilhados no ar, sem complicar o desenvolvimento local |
+| Banco de dados | **SQLite** em todos os ambientes desde a M10 ([ADR-003](adr/ADR-003-banco-sqlite.md)). Plano original: **PostgreSQL no Neon** (plano gratuito) em produção; **SQLite** localmente e nos testes; a variável `DATABASE_URL` escolhe | Dados persistentes e compartilhados no ar, sem complicar o desenvolvimento local |
 
 A troca para React é uma mudança de arquitetura e será registrada num ADR.
 
@@ -186,7 +186,7 @@ A troca para React é uma mudança de arquitetura e será registrada num ADR.
   Docker, issue #28), com deploy automático pelo GitHub Actions a cada merge na `main`, para o
   professor e a turma abrirem no próprio celular e a câmera funcionar, porque navegadores só
   liberam a câmera em HTTPS. **Plano B:** rodar no notebook (localhost), com a câmera do notebook.
-- **Banco de dados:** em produção é o **PostgreSQL do Neon** (plano gratuito), persistente e
+- **Banco de dados:** desde a M10 é só **SQLite** ([ADR-003](adr/ADR-003-banco-sqlite.md)). O plano original era, em produção, o **PostgreSQL do Neon** (plano gratuito), persistente e
   compartilhado, com a URL guardada no secret `DATABASE_URL`. Localmente e nos testes continua o
   **SQLite** (`rvm.db`). Sem `DATABASE_URL`, o servidor usa SQLite (issue #52).
 - **O modelo ainda não está treinado nesta cópia** (`model/` e `dataset/` ficam fora do Git). O

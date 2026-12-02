@@ -182,7 +182,7 @@ Erros de sessão: sessão inexistente ou já finalizada levanta `SessionError`, 
 
 ## 4. Diagramas de classes
 
-### 4.1 Backend [existe, com ajustes de #20 e #52]
+### 4.1 Backend [existe, com ajustes de #20; só SQLite pelo ADR-003]
 
 ```mermaid
 classDiagram
@@ -244,7 +244,7 @@ classDiagram
         <<exception>>
     }
     class Database {
-        <<SQLite hoje e PostgreSQL em #52>>
+        <<SQLite (ADR-003)>>
         sessions
         items
         vouchers

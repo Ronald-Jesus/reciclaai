@@ -42,7 +42,7 @@ Veja também a [matriz de rastreabilidade](matriz-de-rastreabilidade.md).
 | RNF-08 | Segurança | Upload limitado a 5 MB e só imagem; voucher de uso único | HU-03, HU-08 |
 | RNF-09 | Segurança | Segredos (por exemplo `DATABASE_URL`) ficam em secrets do GitHub, nunca no código | HU-16 |
 | RNF-10 | Portabilidade e reprodutibilidade | `requirements.txt` com versões fixas; Python 3.12; passo a passo no README testado numa instalação limpa | HU-16 |
-| RNF-11 | Portabilidade | SQLite localmente e nos testes, PostgreSQL em produção, escolhido por `DATABASE_URL`, com as mesmas funções | HU-16 |
+| RNF-11 | Portabilidade | ~~SQLite localmente e nos testes, PostgreSQL em produção, escolhido por `DATABASE_URL`~~. Cortado na M10: o sistema usa só SQLite ([ADR-003](../adr/ADR-003-banco-sqlite.md)) | HU-16 |
 | RNF-12 | Qualidade | Testes automáticos (pytest e Vitest) rodam no GitHub Actions a cada push | HU-07, HU-08 |
 | RNF-13 | Disponibilidade | Publicação em HTTPS no Hugging Face Spaces (a câmera exige HTTPS), com deploy automático; plano B em localhost | HU-16 |
 | RNF-14 | Legal | Fotos de bancos gratuitos com crédito; sem marca ou logotipo de fabricantes ou de supermercados | HU-13 |
