@@ -34,6 +34,7 @@ export default function LixeiraPessoal() {
   const proximoId = useRef(0);
   const urlsRef = useRef(new Set()); // URLs de foto que esta página ainda usa
   const [deposito, setDeposito] = useState(null); // itens levados à máquina ("Cheguei na máquina")
+  const [depositoConcluido, setDepositoConcluido] = useState(false); // voucher na tela: a sacola nova aparece embaixo
   const voltarSacola = useRef(false);
 
   // O botão "Analisar foto" some: o foco vai para o título do resultado.
@@ -158,10 +159,13 @@ export default function LixeiraPessoal() {
               </div>
 
               <div className="lx-layout__lateral">
-                {deposito ? (
+                {deposito && (
                   <Deposito
                     itens={deposito}
-                    onDepositados={(ids) => despachar({ tipo: "depositados", ids })}
+                    onDepositados={(ids) => {
+                      despachar({ tipo: "depositados", ids });
+                      setDepositoConcluido(true);
+                    }}
                     onFechar={() => {
                       voltarSacola.current = true;
                       setDeposito(null);
@@ -171,7 +175,8 @@ export default function LixeiraPessoal() {
                       novaFoto();
                     }}
                   />
-                ) : (
+                )}
+                {(!deposito || (depositoConcluido && sacola.itens.length > 0)) && (
                   <Sacola
                     itens={sacola.itens}
                     removido={sacola.removido}
@@ -181,7 +186,10 @@ export default function LixeiraPessoal() {
                     onDesfazer={() => despachar({ tipo: "desfazer" })}
                     onLimpar={() => despachar({ tipo: "limpar" })}
                     onFotografarMais={novaFoto}
-                    onCheguei={() => setDeposito(sacola.itens)}
+                    onCheguei={() => {
+                      setDepositoConcluido(false);
+                      setDeposito(sacola.itens);
+                    }}
                   />
                 )}
               </div>
