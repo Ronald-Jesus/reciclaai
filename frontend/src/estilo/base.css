@@ -137,7 +137,8 @@ section { scroll-margin-top: 72px; }
   font-variation-settings: "opsz" 96;
   max-width: 11ch;
 }
-.split-w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+/* Folga embaixo e à direita: com letter-spacing negativo, a última letra passa da caixa e seria cortada. */
+.split-w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 0.08em 0.08em 0; margin: 0 -0.08em -0.08em 0; }
 .split-w > span { display: inline-block; will-change: transform; }
 .hero__lead {
   margin-top: var(--rc-space-6); max-width: 40ch;
