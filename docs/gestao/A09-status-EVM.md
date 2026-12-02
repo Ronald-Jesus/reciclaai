@@ -58,8 +58,7 @@ registrada no repositório de 26/11 a 01/12 (30/11 foi feriado). Faltam 16,5 h d
 defesa #32, #33, #34 (5 h). Os documentos de #24, #26, #30 e #31 foram atualizados em 02/12; as
 issues continuam abertas até a revisão dos autores. O gatilho de [A05](A05-estimativas.md) (IDP
 abaixo de 0,9 em S2 e S3) pede corte de escopo. O #52 (Neon) foi cortado na M10, em 02/12/2026 ([ADR-003](../adr/ADR-003-banco-sqlite.md)). Antes disso estava sem
-decisão. A publicação (#28) também está sem decisão: o Hugging Face com Docker passou a exigir o
-plano PRO (US$ 9 por mês), e a alternativa é rodar no PC do autor com túnel da Cloudflare. A
+decisão. A publicação (#28) foi feita em 02/12: publicado em https://18-225-94-147.sslip.io na AWS (EC2 t3.small, 2 GB, us-east-2; plano grátis com créditos), com HTTPS pelo Caddy; mudança M11. A
 defesa e a entrega no AVA são em 07/12 (M09). Riscos em [A07](A07-riscos.md).
 
 ## Burndown (horas restantes da linha de base)

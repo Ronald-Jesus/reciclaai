@@ -70,9 +70,8 @@ A linha de base abaixo não muda. Com o atraso de 15 a 24/11 e a defesa em 07/12
 O #52 foi cortado na M10 (02/12/2026); #47 e #48 já estavam feitas.
 
 **Situação em 02/12/2026.** #42, #47 e #48 fecharam em 25/11. De 26/11 a 01/12 não houve atividade
-registrada no repositório. Seguem abertas #8, #24 a #31, #46 e #52, além de #32 a #34. O #52 é a
-proposta de corte, sem decisão. A publicação (#28) também está sem decisão: Hugging Face com Docker
-no plano PRO (US$ 9 por mês) ou o PC do autor com túnel da Cloudflare. Indicadores em
+registrada no repositório. Seguem abertas #8, #24 a #31, #46 e #52, além de #32 a #34. O #52 foi
+cortado (M10). A publicação (#28) foi feita em 02/12: publicado em https://18-225-94-147.sslip.io na AWS (EC2 t3.small, 2 GB, us-east-2; plano grátis com créditos), com HTTPS pelo Caddy; mudança M11. Indicadores em
 [A09](A09-status-EVM.md).
 
 ## Gráfico de barras

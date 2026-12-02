@@ -136,7 +136,7 @@ verde. Detalhes e exemplos em [fluxo-git.md](gestao/fluxo-git.md).
 
 | Pendência | Issue | Situação |
 |---|---|---|
-| Publicar o site em HTTPS | #28 | Sem decisão: Hugging Face com Docker exige o plano PRO (US$ 9 por mês); a alternativa é o PC do autor com túnel da Cloudflare |
+| Publicar o site em HTTPS | #28 | Feito (M11): https://18-225-94-147.sslip.io na AWS EC2. Como atualizar: README, seção "Publicação na AWS" |
 | Release v1.0 do sistema | #29 | Só existe a pré-release `modelo-v1`, com o modelo |
 | Banco PostgreSQL (Neon) com SQLite local | #52 | Cortado na M10 ([ADR-003](adr/ADR-003-banco-sqlite.md)). O sistema usa só SQLite |
 | Heurísticas de Nielsen | #46 | Aberta |

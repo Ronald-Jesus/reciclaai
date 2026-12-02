@@ -64,20 +64,20 @@ Sobre o treino do modelo (#15, #16 e #17, fechadas): `split_dataset.py`, `treino
 | RNF-06 Desempenho no celular | `Captura.test.jsx` › "cancelar interrompe a análise", "analisando: textos se alternam, com mira e barra de progresso"; `FundoVanta.test.jsx` › "Vanta não é criado em tela pequena"; falta o Lighthouse (#28) e o teste manual no celular | #28, #42, #43 | Em andamento |
 | RNF-07 Fotos não gravadas | `test_predict_nao_gera_credito` (`/predict` lê a imagem na memória e não grava); `Captura.test.jsx` › "desmontar revoga a URL da foto"; revisão de PR | #20, #43, #47 | Implementado |
 | RNF-08 Upload de 5 MB e voucher de uso único | `test_upload_acima_de_5mb_da_413`, `test_arquivo_que_nao_e_imagem_da_400`, `test_voucher_so_resgata_uma_vez`, `test_voucher_resgatado_duas_vezes_falha_na_segunda`; `test_path_traversal_nao_vaza_arquivos` | #20, #21 | Implementado |
-| RNF-09 Segredos em secrets | Não há segredo no código nem no deploy. Com o Neon cortado (M10), o único segredo previsto (`DATABASE_URL`) deixou de existir. Depende só da publicação (#28) | #28 | Planejado |
+| RNF-09 Segredos em secrets | Não há segredo no código nem no deploy. Com o Neon cortado (M10), o único segredo previsto (`DATABASE_URL`) deixou de existir. A publicação na AWS (M11) também não usa segredo | #28 | Implementado |
 | RNF-10 Ambiente reproduzível | `requirements.txt` com versões fixas; o pipeline instala do zero; `Dockerfile`; [roteiro de retomada](../retomada.md) | #23, #30 | Implementado |
 | RNF-11 SQLite e PostgreSQL | Cortado na M10 ([ADR-003](../adr/ADR-003-banco-sqlite.md)): só SQLite, testado com banco temporário (`tests/conftest.py`) | #52 | Cortado |
 | RNF-12 Testes no pipeline | `.github/workflows/testes.yml` roda pytest (com `--cov-fail-under=70`) e Vitest a cada push e PR; todos os PRs de #51 a #66 com CI verde ([fluxo-git.md](../gestao/fluxo-git.md)) | #22 | Implementado |
-| RNF-13 HTTPS e deploy | `Dockerfile` roda em `http://localhost:7860`; publicação em HTTPS sem decisão (Hugging Face PRO ou PC do autor com túnel da Cloudflare) | #28 | Planejado |
+| RNF-13 HTTPS e deploy | Site em https://18-225-94-147.sslip.io (AWS EC2 com a imagem Docker e HTTPS pelo Caddy, M11), testado em 02/12/2026 | #28 | Implementado |
 | RNF-14 Créditos e licenças | `creditos.test.js` › "toda foto tem texto alternativo e crédito"; `Rodape.test.jsx` › "mostra as fontes dos números com link"; revisão de PR (sem marcas) | #40, #41 | Implementado |
 
 ## 3. Resumo de cobertura
 
 | Status | RF | RNF |
 |---|---|---|
-| Implementado | 18 (RF-01 a RF-18) | 9 (RNF-01, RNF-02, RNF-03, RNF-04, RNF-07, RNF-08, RNF-10, RNF-12, RNF-14) |
+| Implementado | 18 (RF-01 a RF-18) | 11 (RNF-01, RNF-02, RNF-03, RNF-04, RNF-07, RNF-08, RNF-09, RNF-10, RNF-12, RNF-13, RNF-14) |
 | Em andamento | 0 | 2 (RNF-05, RNF-06) |
-| Planejado | 0 | 2 (RNF-09, RNF-13) |
+| Planejado | 0 | 0 |
 | Cortado | 0 | 1 (RNF-11, M10) |
 | **Total** | **18** | **14** |
 
@@ -87,7 +87,7 @@ Vitest, todos passando.
 **Lacunas que restam e a issue que as fecha:**
 
 - RNF-01 e RNF-05 (checklist de usabilidade e acessibilidade): #46.
-- RNF-05, RNF-06 e RNF-13 (Lighthouse, celular e HTTPS): #28, sem decisão sobre onde publicar.
+- RNF-05 e RNF-06 (Lighthouse e celular): o site já está publicado (M11); falta medir o Lighthouse e registrar o teste no celular.
 - RNF-11 (PostgreSQL): cortado na M10. RNF-09 (secrets): depende da publicação (#28).
 
 As lacunas da versão de 12/11 (telas da lixeira, sacola, mapa, depósito, montagem, simulador,

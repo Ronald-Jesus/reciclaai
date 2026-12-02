@@ -99,7 +99,7 @@ A regra das duas etapas fica em `filtro.combinar`, usada pelo `app.py` e pelo `s
 | Componentes `Captura`, `Resultado`, `Sacola`, `Mapa` e seções do site | planejado (#43, #44, #45 e demais) | |
 | Mapa (MapLibre GL, OpenFreeMap) e busca real de mercados (Overpass/Photon), com lista salva de Brasília como reserva | implementado (#45) | Chamado pelo navegador; se a busca falhar, usa a lista local |
 | PostgreSQL no Neon | cortado (M10, [ADR-003](../adr/ADR-003-banco-sqlite.md)) | O banco é só o SQLite `rvm.db` |
-| Publicação com HTTPS | sem decisão (#28) | A imagem Docker já roda local na porta 7860 |
+| Publicação com HTTPS | existe (M11): https://18-225-94-147.sslip.io | AWS EC2 t3.small com a imagem Docker; Caddy faz o HTTPS |
 
 ## 3. Implantação
 
@@ -122,7 +122,7 @@ flowchart LR
 ```
 
 Observações:
-- Testes, desenvolvimento local e o servidor usam SQLite (`rvm.db`). O Neon (#52) foi cortado na M10 ([ADR-003](../adr/ADR-003-banco-sqlite.md)). O diagrama mostra o plano da M02 para o Hugging Face; o local de publicação (#28) segue sem decisão.
+- Testes, desenvolvimento local e o servidor usam SQLite (`rvm.db`). O Neon (#52) foi cortado na M10 ([ADR-003](../adr/ADR-003-banco-sqlite.md)). O diagrama mostra o plano da M02 para o Hugging Face; a publicação real (M11) usa a mesma imagem numa máquina AWS EC2, com o Caddy na frente fazendo o HTTPS.
 - O arquivo do modelo não vai para o Git; o plano de deploy (#28) deve definir como ele chega ao Space (por exemplo, arquivo grande no repositório do Space ou download no build). **Ponto em aberto.**
 - O GitHub Pages hospeda somente o protótipo estático de `docs/prototipo`; não tem backend.
 
