@@ -57,6 +57,7 @@ quadrantChart
   R11: [0.17, 0.50]
   R13: [0.30, 0.72]
   R14: [0.58, 0.22]
+  R15: [0.92, 0.95]
 ```
 
 ## Rotina de revisão semanal (issue #26)
@@ -72,8 +73,33 @@ Toda segunda-feira, no início do bloco de trabalho (cerca de 20 minutos):
 
 | Semana | Revisão | Riscos reavaliados | Decisões |
 |---|---|---|---|
-| 1 | 09/11/2026 | | |
-| 2 | 16/11/2026 | | |
-| 3 | 23/11/2026 | | |
-| 4 | 30/11/2026 | | |
+| 1 | 09/11/2026 | sem registro | sem registro |
+| 2 | 16/11/2026 | sem registro | sem registro |
+| 3 | 23/11/2026 | sem registro | sem registro |
+| 3 | 25/11/2026 | R1, R8, R12; entra o R15 (M09) | Defesa em 07/12 e previsão de término em 04/12 ([A10](A10-mudancas.md), M09) |
+| 4 | 30/11/2026 | sem registro (feriado) | sem registro |
+| 4 | 02/12/2026 | Todos (ver "Situação em 02/12/2026") | Gatilho do R1 disparado; corte do #52 e local de publicação (#28) ficam para decisão dos autores |
 | 5 | 07/12/2026 | | |
+
+As revisões de 09, 16 e 23/11 não deixaram registro no repositório. O ritual semanal não foi
+cumprido nessas semanas.
+
+## Situação em 02/12/2026
+
+| ID | Situação | Evidência | Próximo passo |
+|---|---|---|---|
+| R1 | **Ocorreu.** Gatilho disparado: IDP de 0,81 em S2 e 0,68 em S3. Sem atividade registrada de 15 a 24/11 e de 26/11 a 01/12. Faltam 16,5 h da linha de base | [A09](A09-status-EVM.md); `git log` | Corte de escopo pela ordem de [A05](A05-estimativas.md). Proposta: cortar o #52. Pendente de decisão dos autores |
+| R2 | **Ocorreu em parte.** O v1 acertou 8 de 16 fotos reais. Retreinos com mais "não resíduo" (v2 e v3) pioraram. Com a IA em 2 etapas: 12 de 16 (75%), 13 de 16 (81,3%) contando "não reconhecido" como resposta segura | #17 fechada em 14/11; [resultados.md](../modelo/resultados.md); [ADR-002](../adr/ADR-002-ia-em-duas-etapas.md) | Apresentar a limitação na defesa (plano B) |
+| R3 | Controlado. Selfie lida como plástico foi corrigida (DEF-02, #62) | [defeitos-encontrados.md](../qualidade/defeitos-encontrados.md); `tests/test_filtro.py` | Nenhum |
+| R4 | Controlado no local. A imagem Docker roda em `http://localhost:7860`. Tamanho da imagem: sem registro | `Dockerfile`; PR #59 | Depende da decisão sobre a publicação (R7) |
+| R5 | Controlado. Overpass instável virou DEF-04 (#64); busca cai no Photon e depois na lista salva | `frontend/src/lixeira/mercados.test.js` | Nenhum |
+| R6 | **Ocorreu; plano B em uso.** Os quadros do vídeo não foram publicados; a montagem usa o SVG em camadas | Commit `37067c9` (PR #66); `frontend/src/maquina/PlayerQuadros.test.jsx` | Nenhum |
+| R7 | **Ocorreu para o Hugging Face.** Spaces com Docker passou a exigir o plano PRO (US$ 9 por mês). Neon (#52) não foi configurado | #28 e #52 abertas | Decidir entre Hugging Face PRO e o PC do autor com túnel da Cloudflare. Pendente |
+| R8 | Aberto. Nenhum ensaio registrado | #33 e #34 abertas | Estudo e dois ensaios até 06/12 |
+| R9 | Não disparou: os extras #47 e #48 começaram depois de #44 e #45 fecharem (13 e 14/11). Mas fecharam em 25/11 com #28, #29 e #52 ainda abertas | Datas das issues | Nenhum extra novo até a entrega |
+| R10 | Aberto. Sem endereço público em HTTPS, a câmera só funciona em `localhost` | #28 aberta | Testar a câmera no celular no ensaio, depois da decisão sobre a publicação |
+| R11 | Controlado. Testes de crédito e fonte passam | `frontend/src/dados/creditos.test.js`; `frontend/src/componentes/Rodape.test.jsx` | Nenhum |
+| R12 | **Diminuiu.** Desde 23/11 a equipe tem duas pessoas (M09). O roteiro de retomada existe desde 02/12 | [retomada.md](../retomada.md) | Retomada testada por outra pessoa (pendente, [A11](A11-aceite.md)) |
+| R13 | Aberto, com plano B pronto: o sistema roda no notebook pelo `venv` ou pelo Docker, com o modelo da pré-release `modelo-v1` | README, seções "Modelo de IA pronto" e "Rodar com Docker" | Testar o modo local num ensaio (#34) |
+| R14 | Data da prova: sem registro neste repositório. 30/11 foi feriado | sem registro | Nenhum |
+| R15 | Aberto (Alto). Nenhum ensaio registrado para medir o indicador | #33 e #34 abertas | Cada pessoa explica o próprio trabalho e o do outro nos ensaios |
