@@ -298,3 +298,30 @@ def stats() -> dict:
         "by_material": [dict(r) for r in by_material],
         "recent": [dict(r) for r in recent],
     }
+
+
+# shortcut: Brasília fixo em UTC-3 (sem horário de verão desde 2019); usar zoneinfo se a máquina for para outro fuso.
+_FUSO = "-3 hours"
+
+
+def historico(mes: str) -> dict:
+    """Inserções de um mês ('AAAA-MM'), agrupadas por dia no horário de Brasília."""
+    with db() as conn:
+        dias = conn.execute(
+            "SELECT date(created_at, ?) AS dia, COUNT(*) AS itens, COALESCE(SUM(accepted), 0) AS aceitos, "
+            "COALESCE(SUM(value), 0) AS credito FROM items "
+            "WHERE strftime('%Y-%m', created_at, ?) = ? GROUP BY dia ORDER BY dia",
+            (_FUSO, _FUSO, mes),
+        ).fetchall()
+        itens = conn.execute(
+            "SELECT date(created_at, ?) AS dia, time(created_at, ?) AS hora, material, confidence, "
+            "accepted, value, reason FROM items "
+            "WHERE strftime('%Y-%m', created_at, ?) = ? ORDER BY id",
+            (_FUSO, _FUSO, _FUSO, mes),
+        ).fetchall()
+    return {
+        "mes": mes,
+        "dias": {r["dia"]: {"itens": r["itens"], "aceitos": r["aceitos"], "credito": round(r["credito"], 2)}
+                 for r in dias},
+        "itens": [dict(r) for r in itens],
+    }
