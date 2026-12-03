@@ -1,8 +1,5 @@
 # Jornada do projeto, de U1 a U7 (issue #8, Ficha 1)
 
-> **Nota.** O mapeamento das etapas U1 a U7 abaixo é provisório, baseado no quadro da jornada
-> mostrado em aula. Mapeamento a confirmar com o Caderno de Dinâmicas.
-
 Este documento conta o caminho do ReciclaAI do problema até o sistema. Cada etapa diz o que foi
 feito e por quê, aponta os artefatos que provam o trabalho, as issues, os pull requests e as
 datas, e explica como ela leva à etapa seguinte. As datas vêm do `git log` e das datas de
@@ -124,8 +121,8 @@ M05 ([A10](gestao/A10-mudancas.md)), que absorveu a antiga issue #49 no #45.
 protótipo aprovado como referência visual, a construção da U5 segue um plano em partes, cada uma
 com issue, arquivos, testes e critério de pronto ([plano de construção](plano-de-construcao.md)).
 
-**Status:** concluída. O ADR-003 (PostgreSQL no Neon) é citado na arquitetura, mas ainda não
-existe; será escrito com a issue #52, na U5.
+**Status:** concluída. O [ADR-003](adr/ADR-003-banco-sqlite.md), escrito em 02/12/2026,
+registra o corte do Neon (#52, M10): o banco é só SQLite.
 
 ## U5 · Ambiente, implementação e versionamento
 
