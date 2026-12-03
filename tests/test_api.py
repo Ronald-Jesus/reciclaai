@@ -424,3 +424,16 @@ def test_admin_esvaziar_material_inexistente_da_404(com_modelo):
     resposta = cliente.post("/api/admin/bins/isopor/empty")
     assert resposta.status_code == 404
     assert resposta.get_json()["error"] == "Compartimento inexistente."
+
+
+def test_admin_historico_valida_o_mes_e_traz_as_insercoes(com_modelo):
+    cliente, _ = com_modelo
+    inserir(cliente)
+    assert cliente.get("/api/admin/historico?mes=2026-13").status_code == 400
+    assert cliente.get("/api/admin/historico").status_code == 400
+    from datetime import datetime, timedelta, timezone
+    mes = (datetime.now(timezone.utc) - timedelta(hours=3)).strftime("%Y-%m")
+    dados = cliente.get(f"/api/admin/historico?mes={mes}").get_json()
+    assert dados["mes"] == mes
+    assert sum(d["itens"] for d in dados["dias"].values()) == 1
+    assert dados["itens"][0]["material"] == "plastic"

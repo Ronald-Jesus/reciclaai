@@ -1,5 +1,6 @@
 import mimetypes
 import os
+import re
 from pathlib import Path
 
 import torch
@@ -298,6 +299,14 @@ def cancel_session(session_id: str):
 @app.route("/api/admin/status")
 def admin_status():
     return jsonify({"bins": rvm.bin_status(), "stats": rvm.stats()})
+
+
+@app.route("/api/admin/historico")
+def admin_historico():
+    mes = request.args.get("mes", "")
+    if not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", mes):
+        return jsonify({"error": "Informe o mês como AAAA-MM."}), 400
+    return jsonify(rvm.historico(mes))
 
 
 @app.route("/api/admin/bins/<material>/empty", methods=["POST"])

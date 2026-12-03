@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ReciclaAI — Painel do Operador</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -82,6 +83,69 @@
     border-radius: 8px; font-size: 14px; text-transform: uppercase;
   }
   #redeemMsg { font-size: 13px; margin-top: 8px; min-height: 18px; }
+
+  /* ---------- Histórico (calendário) ---------- */
+  .hist-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
+  .hist-head h2 { margin: 0; }
+  .mes-nav { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+  .mes-nav .mes {
+    font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px;
+    min-width: 168px; text-align: center;
+  }
+  .mes-nav button { width: 34px; height: 34px; padding: 0; font-size: 18px; line-height: 1; border-radius: 10px; }
+  .mes-nav .hoje { width: auto; padding: 0 12px; font-size: 13px; }
+  .hist-resumo { color: var(--muted); font-size: 13px; margin: 0 0 16px; font-variant-numeric: tabular-nums; }
+  .hist-resumo b { color: var(--ink); }
+
+  .hist-corpo { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; }
+  @media (max-width: 760px) { .hist-corpo { grid-template-columns: 1fr; } }
+
+  .semana, .dias { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .semana span { font-size: 11px; font-weight: 600; color: var(--muted); text-align: center; text-transform: uppercase; letter-spacing: .06em; padding-bottom: 4px; }
+  .dia {
+    position: relative; aspect-ratio: 1; border-radius: 12px; border: 1px solid var(--line);
+    background: #fff; padding: 6px; text-align: left; display: flex; flex-direction: column;
+    justify-content: space-between; font-variant-numeric: tabular-nums;
+    transition: transform .15s ease, box-shadow .15s ease, background-color .2s ease;
+    animation: entra .35s ease both; animation-delay: calc(var(--i) * 12ms);
+  }
+  .dia:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(31, 36, 33, .10); background-color: #fff; }
+  .dia .n { font-size: 13px; font-weight: 600; }
+  .dia .q {
+    align-self: flex-end; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px;
+    background: var(--leaf); color: #fff;
+  }
+  .dia.vazio { visibility: hidden; animation: none; }
+  .dia.semdado { color: var(--muted); }
+  .dia.hoje-c { border: 2px solid var(--leaf); }
+  .dia[data-nivel="1"] { background: #e8efe4; }
+  .dia[data-nivel="2"] { background: #cfe0c6; }
+  .dia[data-nivel="3"] { background: #a9c79b; }
+  .dia[data-nivel="4"] { background: #7fa86f; }
+  .dia[aria-pressed="true"] { background: var(--leaf); color: #fff; border-color: var(--leaf); box-shadow: 0 6px 16px rgba(58, 90, 64, .35); }
+  .dia[aria-pressed="true"] .q { background: #fff; color: var(--leaf); }
+  .dia:focus-visible, .mes-nav button:focus-visible { outline: 3px solid var(--warn); outline-offset: 2px; }
+
+  .legenda { display: flex; align-items: center; gap: 4px; justify-content: flex-end; font-size: 11px; color: var(--muted); margin-top: 10px; }
+  .legenda i { width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--line); display: inline-block; }
+
+  .painel-dia { border: 1px solid var(--line); border-radius: 14px; padding: 16px; background: #fbfaf6; display: flex; flex-direction: column; min-height: 100%; }
+  .painel-dia h3 { font-family: 'Space Grotesk', sans-serif; font-size: 16px; margin: 0 0 12px; }
+  .mini-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+  .mini-kpis div { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+  .mini-kpis span { display: block; font-size: 11px; color: var(--muted); }
+  .mini-kpis b { font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-variant-numeric: tabular-nums; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .chip { font-size: 12px; padding: 3px 10px; border-radius: 999px; background: #fff; border: 1px solid var(--line); }
+  .chip b { font-variant-numeric: tabular-nums; }
+  .lista-dia { max-height: 260px; overflow-y: auto; }
+  .vazio-msg { color: var(--muted); font-size: 13px; margin: auto 0; text-align: center; padding: 24px 0; }
+
+  @keyframes entra { from { opacity: 0; transform: translateY(6px) scale(.97); } }
+  @media (prefers-reduced-motion: reduce) {
+    .dia { animation: none; transition: none; }
+    .dia:hover { transform: none; }
+  }
 </style>
 </head>
 <body>
@@ -121,6 +185,29 @@
       <div id="redeemMsg"></div>
     </section>
   </div>
+
+  <section class="card" aria-labelledby="histTitulo">
+    <div class="hist-head">
+      <h2 id="histTitulo">Histórico</h2>
+      <div class="mes-nav">
+        <button type="button" id="mesAnt" aria-label="Mês anterior">‹</button>
+        <span class="mes" id="mesNome" aria-live="polite"></span>
+        <button type="button" id="mesProx" aria-label="Próximo mês">›</button>
+        <button type="button" class="hoje" id="mesHoje">Hoje</button>
+      </div>
+    </div>
+    <p class="hist-resumo" id="mesResumo"></p>
+    <div class="hist-corpo">
+      <div>
+        <div class="semana" aria-hidden="true"><span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span></div>
+        <div class="dias" id="dias" role="group" aria-label="Dias do mês"></div>
+        <div class="legenda" aria-hidden="true">menos
+          <i style="background:#fff"></i><i style="background:#e8efe4"></i><i style="background:#cfe0c6"></i><i style="background:#a9c79b"></i><i style="background:#7fa86f"></i>
+          mais embalagens</div>
+      </div>
+      <div class="painel-dia" id="painelDia" aria-live="polite"></div>
+    </div>
+  </section>
 
   <section class="card">
     <h2>Últimas inserções</h2>
@@ -224,6 +311,150 @@
     if (!s.recent.length) rc.innerHTML = '<tr><td colspan="5">Nenhum item ainda.</td></tr>';
   }
 
+  // ---------- Histórico: calendário do mês, dia selecionado à direita ----------
+  const pad = (n) => String(n).padStart(2, '0');
+  // Datas no horário de Brasília (o servidor agrupa em UTC-3).
+  const agoraBR = () => new Date(Date.now() - 3 * 3600 * 1000);
+  const hojeISO = () => agoraBR().toISOString().slice(0, 10);
+  const hist = { ano: agoraBR().getUTCFullYear(), mes: agoraBR().getUTCMonth() + 1, dia: hojeISO(), dados: null, assinatura: '' };
+
+  const chaveMes = () => `${hist.ano}-${pad(hist.mes)}`;
+  const nomeMes = () => new Date(Date.UTC(hist.ano, hist.mes - 1, 1)).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const nomeDia = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+  const inicial = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
+
+  function nivel(qtd, max) {
+    if (!qtd) return 0;
+    return Math.min(4, Math.max(1, Math.ceil((qtd / max) * 4)));
+  }
+
+  function renderCalendario(animar) {
+    const d = hist.dados;
+    $('mesNome').textContent = inicial(nomeMes());
+    const totais = Object.values(d.dias);
+    const itens = totais.reduce((s, x) => s + x.itens, 0);
+    const credito = totais.reduce((s, x) => s + x.credito, 0);
+    $('mesResumo').innerHTML = itens
+      ? `<b>${plural(itens, 'embalagem', 'embalagens')}</b> no mês · <b>${brl(credito)}</b> em créditos · ${plural(totais.length, 'dia', 'dias')} com movimento`
+      : 'Nenhuma embalagem neste mês.';
+
+    const max = Math.max(1, ...totais.map((x) => x.itens));
+    const primeiro = new Date(Date.UTC(hist.ano, hist.mes - 1, 1)).getUTCDay();
+    const ultimo = new Date(Date.UTC(hist.ano, hist.mes, 0)).getUTCDate();
+    const box = $('dias');
+    box.innerHTML = '';
+    for (let i = 0; i < primeiro; i++) {
+      const v = document.createElement('div');
+      v.className = 'dia vazio';
+      box.appendChild(v);
+    }
+    for (let n = 1; n <= ultimo; n++) {
+      const iso = `${chaveMes()}-${pad(n)}`;
+      const info = d.dias[iso];
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'dia' + (info ? '' : ' semdado') + (iso === hojeISO() ? ' hoje-c' : '');
+      b.dataset.nivel = nivel(info?.itens, max);
+      b.style.setProperty('--i', animar ? n : 0);
+      if (!animar) b.style.animation = 'none';
+      b.setAttribute('aria-pressed', String(iso === hist.dia));
+      b.setAttribute('aria-label', `${nomeDia(iso)}: ${info ? plural(info.itens, 'embalagem', 'embalagens') : 'nenhuma embalagem'}`);
+      b.innerHTML = `<span class="n">${n}</span>` + (info ? `<span class="q">${info.itens}</span>` : '');
+      b.addEventListener('click', () => { hist.dia = iso; renderCalendario(false); });
+      box.appendChild(b);
+    }
+    renderDia();
+  }
+
+  function renderDia() {
+    const p = $('painelDia');
+    const iso = hist.dia;
+    if (!iso || !iso.startsWith(chaveMes())) {
+      p.innerHTML = '<p class="vazio-msg">Escolha um dia no calendário para ver as inserções.</p>';
+      return;
+    }
+    const doDia = hist.dados.itens.filter((x) => x.dia === iso);
+    const h3 = document.createElement('h3');
+    h3.textContent = inicial(nomeDia(iso));
+    p.innerHTML = '';
+    p.appendChild(h3);
+    if (!doDia.length) {
+      p.insertAdjacentHTML('beforeend', '<p class="vazio-msg">Nenhuma embalagem neste dia.</p>');
+      return;
+    }
+    const aceitos = doDia.filter((x) => x.accepted).length;
+    const credito = doDia.reduce((s, x) => s + (x.accepted ? x.value : 0), 0);
+    p.insertAdjacentHTML('beforeend',
+      `<div class="mini-kpis"><div><span>Embalagens</span><b>${doDia.length}</b></div>` +
+      `<div><span>Aceitas</span><b>${aceitos}</b></div><div><span>Crédito</span><b>${brl(credito)}</b></div></div>`);
+
+    const porMaterial = {};
+    doDia.forEach((x) => { porMaterial[x.material] = (porMaterial[x.material] || 0) + 1; });
+    const chips = document.createElement('div');
+    chips.className = 'chips';
+    Object.entries(porMaterial).sort((a, b) => b[1] - a[1]).forEach(([m, q]) => {
+      const c = document.createElement('span');
+      c.className = 'chip';
+      c.innerHTML = `${label(m)} · <b>${q}</b>`;
+      chips.appendChild(c);
+    });
+    p.appendChild(chips);
+
+    const wrap = document.createElement('div');
+    wrap.className = 'lista-dia';
+    const tabela = document.createElement('table');
+    tabela.innerHTML = '<thead><tr><th>Hora</th><th>Material</th><th class="num">Confiança</th><th>Resultado</th><th class="num">Crédito</th></tr></thead>';
+    const tb = document.createElement('tbody');
+    doDia.slice().reverse().forEach((x) => {
+      const tr = document.createElement('tr');
+      tr.append(
+        cell(x.hora),
+        cell(label(x.material)),
+        cell(x.confidence.toFixed(1) + '%', 'num'),
+        cell(x.accepted ? 'aceito' : 'devolvido', x.accepted ? 'ok' : 'no'),
+        cell(x.accepted ? brl(x.value) : '–', 'num'),
+      );
+      tr.title = x.reason;
+      tb.appendChild(tr);
+    });
+    tabela.appendChild(tb);
+    wrap.appendChild(tabela);
+    p.appendChild(wrap);
+  }
+
+  async function carregarHistorico(animar) {
+    try {
+      const res = await fetch(`/api/admin/historico?mes=${chaveMes()}`);
+      const dados = await res.json();
+      const assinatura = JSON.stringify(dados.dias);
+      // A cada 5 s só redesenha se algo mudou (e sem repetir a animação).
+      if (!animar && assinatura === hist.assinatura) return;
+      const primeira = !hist.dados;
+      hist.dados = dados;
+      hist.assinatura = assinatura;
+      renderCalendario(animar || primeira);
+    } catch (err) {
+      console.error(err);
+    }
+  }
+
+  function mudarMes(delta) {
+    const m = hist.mes - 1 + delta;
+    hist.ano += Math.floor(m / 12);
+    hist.mes = ((m % 12) + 12) % 12 + 1;
+    hist.assinatura = '';
+    carregarHistorico(true);
+  }
+  $('mesAnt').addEventListener('click', () => mudarMes(-1));
+  $('mesProx').addEventListener('click', () => mudarMes(1));
+  $('mesHoje').addEventListener('click', () => {
+    const a = agoraBR();
+    hist.ano = a.getUTCFullYear(); hist.mes = a.getUTCMonth() + 1; hist.dia = hojeISO();
+    hist.assinatura = '';
+    carregarHistorico(true);
+  });
+
   async function refresh() {
     try {
       const res = await fetch('/api/admin/status');
@@ -233,6 +464,7 @@
     } catch (err) {
       console.error(err);
     }
+    carregarHistorico(false);
   }
 
   $('redeemBtn').addEventListener('click', async () => {

@@ -114,3 +114,27 @@ def test_cancel_encerra_a_sessao(db_temporario):
         rvm.cancel_session(sessao)
     with pytest.raises(rvm.SessionError):
         rvm.cancel_session("nao-existe")
+
+
+def _item_em(conn, quando, material="plastic", aceito=1, valor=0.1):
+    conn.execute("INSERT OR IGNORE INTO sessions (id, started_at) VALUES ('h', ?)", (quando,))
+    conn.execute(
+        "INSERT INTO items (session_id, material, confidence, accepted, value, reason, created_at) "
+        "VALUES ('h', ?, 99.0, ?, ?, 'teste', ?)",
+        (material, aceito, valor, quando),
+    )
+
+
+def test_historico_agrupa_por_dia_no_horario_de_brasilia(db_temporario):
+    with rvm.db() as conn:
+        _item_em(conn, "2026-12-02T23:53:10+00:00")
+        _item_em(conn, "2026-12-03T01:30:00+00:00")  # 22:30 de 02/12 em Brasília
+        _item_em(conn, "2026-12-03T15:00:00+00:00", material="paper", aceito=0, valor=0)
+        _item_em(conn, "2026-11-30T12:00:00+00:00")  # outro mês
+    h = rvm.historico("2026-12")
+    assert h["dias"] == {
+        "2026-12-02": {"itens": 2, "aceitos": 2, "credito": 0.2},
+        "2026-12-03": {"itens": 1, "aceitos": 0, "credito": 0.0},
+    }
+    assert [i["hora"] for i in h["itens"]] == ["20:53:10", "22:30:00", "12:00:00"]
+    assert rvm.historico("2026-11")["dias"] == {"2026-11-30": {"itens": 1, "aceitos": 1, "credito": 0.1}}
