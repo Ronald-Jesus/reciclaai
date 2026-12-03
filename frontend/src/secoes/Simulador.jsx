@@ -141,7 +141,7 @@ export default function Simulador() {
               <p className="saida__valor">
                 <Contagem valor={r.credito} formatar={reais} />
               </p>
-              <p className="saida__extra">por mês, em vouchers gastos no próprio local</p>
+              <p className="saida__extra">por mês, em vouchers para gastar no próprio local</p>
             </div>
             <div className="saida rc-card rc-card--filled">
               <p className="saida__rotulo">Em um ano</p>
