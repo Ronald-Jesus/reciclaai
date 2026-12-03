@@ -157,6 +157,10 @@ export default function Simulador() {
           {centavos(VALOR.pet)}, lata {centavos(VALOR.lata)}, vidro {centavos(VALOR.vidro)}. É uma simulação, não uma
           promessa.
         </p>
+        <p className="sim__nota">
+          O voucher é o custo de trazer o cliente de volta. O retorno do local vem da compra que ele faz ao voltar e da
+          venda do material já separado.
+        </p>
       </div>
     </section>
   );
