@@ -5,7 +5,7 @@ CEUB), adaptadas ao projeto com autorização do professor. Cada resposta aponta
 se pode conferir no repositório: commit, teste, pipeline, issue ou documento. Onde a evidência já
 está em outro documento, a ficha resume e linka.
 
-**Versão de 25/11/2026.** Equipe: Ronald dos Santos de Jesus (autor, sozinho até 22/11/2026) e
+**Versão de 05/12/2026** (primeira versão em 25/11/2026). Equipe: Ronald dos Santos de Jesus (autor, sozinho até 22/11/2026) e
 Amanda Reis Mendes (desde 23/11/2026, atividades a partir de 25/11), conforme a mudança M09 em
 [A10](../gestao/A10-mudancas.md). O projeto foi feito com apoio de um assistente de IA no
 desenvolvimento.
@@ -43,6 +43,8 @@ issue #33.
 
 ## O que ainda depende de confirmação
 
-- **Ficha 2:** o radar de Ronald foi confirmado em 02/12/2026; falta o de Amanda.
-- **Ficha 9:** Ronald respondeu o acordo em 02/12/2026; Amanda confirma as tarefas dela.
-- **Ficha 4:** falta o teste de retomada por outra pessoa (#30, Amanda).
+- **Ficha 2:** radar de Ronald confirmado em 02/12/2026 e o de Amanda respondido em 05/12/2026.
+- **Ficha 9:** Ronald respondeu o acordo em 02/12/2026; Amanda deixou essas perguntas em branco
+  no questionário de 05/12, e as tarefas dela vêm da síntese da Ficha 2.
+- **Ficha 4:** retomada testada por Ronald num notebook limpo em 05/12/2026; Amanda tentou no
+  computador do CEUB, que bloqueia instalação (#30).

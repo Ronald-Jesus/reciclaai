@@ -1,7 +1,7 @@
 # Ficha 2 · Radar de domínio técnico
 
 > O radar é autoavaliação. A parte de Ronald foi respondida por ele em 02/12/2026; as frases
-> entre aspas são dele. A parte de Amanda é preenchida por ela.
+> entre aspas são dele. A parte de Amanda foi respondida por ela em 05/12/2026.
 
 Escala: **0** não sei fazer · **1** faço com ajuda · **2** faço sozinho(a) · **3** faço e
 consigo explicar e ensinar.
@@ -17,18 +17,19 @@ consigo explicar e ensinar.
 | Qualidade e testes | 2 | "Não sei ao certo como funcionam os testes; sei que os defeitos viravam issues." | 121 testes pytest e 177 Vitest; defeitos #61 a #65. Melhoria: estudar como os testes funcionam (ver síntese) |
 | Ambiente e integração contínua | 2 | "Sei Docker e AWS; o CI aprendi agora." | [Dockerfile](../../Dockerfile), site publicado na AWS (M11), [pipeline](../../.github/workflows/testes.yml) |
 
-## Amanda Reis Mendes (a preencher por ela)
+## Amanda Reis Mendes (respondido em 05/12/2026)
 
-Atividades desde 25/11/2026. Só entram aqui as contribuições com o nome dela.
+Atividades desde 25/11/2026. As frases entre aspas são dela, do questionário respondido em
+05/12/2026. Só entram como evidência as contribuições com o nome dela.
 
-| Dimensão | Nota | Evidência ou ação de melhoria |
-|---|---|---|
-| Método e processo | | |
-| Requisitos e rastreabilidade | | |
-| Projeto e arquitetura | | Decisão do encaixe das peças da máquina, comentário de 25/11/2026 na issue #42 |
-| Implementação e Git | | Commits `e9cbd8a` (dúvidas frequentes, #48) e `188d825` (silhueta e "Role para montar", #42) |
-| Qualidade e testes | | |
-| Ambiente e integração contínua | | Commits `164b906` (imagem Docker do site e da IA, sem debug, #28) e `846dd20` (fim de linha LF no `Dockerfile`) |
+| Dimensão | Nota | Por quê, nas palavras dela | Evidência ou ação de melhoria |
+|---|---|---|---|
+| Método e processo | 2 | "Consigo explicar o modelo híbrido, que combina planejamento e prazos definidos com práticas ágeis, como o Kanban." | [Modelo híbrido](../gestao/modelo-de-desenvolvimento.md) |
+| Requisitos e rastreabilidade | 2 | "Consigo explicar a priorização dos requisitos pelo MoSCoW e a relação entre requisitos, código e testes." | [Histórias com MoSCoW](../requisitos/historias-de-usuario.md) e [matriz](../requisitos/matriz-de-rastreabilidade.md) |
+| Projeto e arquitetura | 0 | "Ainda não tenho domínio suficiente sobre a arquitetura do sistema e o funcionamento da IA." | Decisão do encaixe das peças da máquina, comentário de 25/11/2026 na issue #42. Melhoria: estudar a arquitetura (ver síntese) |
+| Implementação e Git | 1 | "Entendo o funcionamento das branches, commits e pull requests e já utilizei essas ferramentas no projeto." | Commits `e9cbd8a` (dúvidas frequentes, #48) e `188d825` (silhueta e "Role para montar", #42); PR #59 |
+| Qualidade e testes | 2 | "Entendo a função dos testes automatizados e das heurísticas de Nielsen na qualidade do software." | [Heurísticas de Nielsen](../heuristicas-nielsen.md) (#46) |
+| Ambiente e integração contínua | 0 | "Não sei." | Commits `164b906` (imagem Docker do site e da IA, sem debug, #28) e `846dd20` (fim de linha LF no `Dockerfile`). A nota baixa mostra que ela fez o commit mas ainda não explica o Docker; entra no estudo para a arguição (#33) |
 
 ## Síntese de Ronald (02/12/2026)
 
@@ -38,7 +39,11 @@ Atividades desde 25/11/2026. Só entram aqui as contribuições com o nome dela.
 - **Ação:** "ler os testes e tentar explicar", começando por um teste de cada arquivo.
   **Responsável:** Ronald. **Prazo:** 05/12/2026.
 
-## Síntese de Amanda
+## Síntese de Amanda (05/12/2026)
 
-A preencher por ela: competência mais consolidada e a prova, competência prioritária, ação,
-responsável e prazo.
+- **Competência mais consolidada:** qualidade e testes, "principalmente as heurísticas de
+  Nielsen". **Prova:** apresentar a avaliação de usabilidade do site
+  ([heuristicas-nielsen.md](../heuristicas-nielsen.md)).
+- **Competência prioritária:** projeto e arquitetura.
+- **Ação:** "revisar o funcionamento e a comunicação entre os componentes do sistema".
+  **Responsável:** Amanda. **Prazo:** 06/12/2026.

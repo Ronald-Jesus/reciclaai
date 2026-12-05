@@ -2,7 +2,7 @@
 
 A história completa de cada etapa, com artefatos, issues, PRs e datas, está em
 [jornada.md](../jornada.md) (issue #8). Esta ficha resume o caminho no formato do caderno e
-atualiza a situação para 25/11/2026. Referência: SOMMERVILLE (2018), cap. 1 a 8; a U7 usa
+atualiza a situação para 05/12/2026. Referência: SOMMERVILLE (2018), cap. 1 a 8; a U7 usa
 também os cap. 9 e 25.
 
 As unidades seguem o slide do professor: U1 Visão geral, U2 Processos, U3 Requisitos, U4 Projeto,
@@ -18,16 +18,17 @@ U5 Implementação, U6 Testes e U7 Sustentação.
 | U4 · Projeto | Modelos do sistema e projeto de arquitetura (cap. 5 e 6) | [Arquitetura](../arquitetura/arquitetura.md), [modelo de dados](../arquitetura/modelo-de-dados.md), [UML](../arquitetura/uml.md) (#12); [ADR-001](../adr/ADR-001-react-servido-pelo-flask.md) e [ADR-002](../adr/ADR-002-ia-em-duas-etapas.md); [protótipo](../prototipo/README.md) (#13) | O [ADR-003](../adr/ADR-003-banco-sqlite.md) registra o corte do Neon (#52, M10); a forma de levar o modelo ao servidor só ganhou resposta no `Dockerfile` |
 | U5 · Implementação | Reúso, gerência de configuração e desenvolvimento host-target (cap. 7) | Fluxo `develop` → `main` por PR (#51 a #58); `requirements.txt` com versões fixas (#23); IA em 2 etapas (`f77775e`); lixeira pessoal (#43, #44, #45); montagem da máquina (#42, `bd8c417`, `82baf25`, `188d825`); `Dockerfile` (`164b906`) | O modelo treinado (`model/reciclaai.pth`) não está no Git; sem ele não há build nem IA |
 | U6 · Testes | Testes de desenvolvimento, de release e de usuário (cap. 8) | 105 testes pytest e testes Vitest no pipeline [`testes.yml`](../../.github/workflows/testes.yml); [casos de teste](../qualidade/casos-de-teste.md); [defeitos](../qualidade/defeitos-encontrados.md); teste do mundo real em [resultados.md](../modelo/resultados.md) (#17) | Painel e esvaziamento (RF-14, RF-15) sem teste; nenhum teste com usuário fora da equipe; defeitos ainda não viraram issues (#25) |
-| U7 · Sustentação | Evolução, manutenção e gerenciamento de configuração e de releases (cap. 9 e 25) | `Dockerfile` com o site, o Flask e a IA, sem debug (`164b906`, `846dd20`); [Fichas 4, 8 e 10](README.md) | Sem publicação (#28), sem release (#29) e sem roteiro de retomada (#30) |
+| U7 · Sustentação | Evolução, manutenção e gerenciamento de configuração e de releases (cap. 9 e 25) | `Dockerfile` com o site, o Flask e a IA, sem debug (`164b906`, `846dd20`); [Fichas 4, 8 e 10](README.md) | Site publicado na AWS (#28, M11), [release v1.0](https://github.com/Ronald-Jesus/reciclaai/releases/tag/v1.0) (#29) e [roteiro de retomada](../retomada.md) testado num notebook limpo (#30). Ninguém de fora testou a retomada |
 
-## Situação em 25/11/2026
+## Situação em 05/12/2026
 
-- U1 a U4: concluídas.
-- U5: quase concluída. Faltam o depósito simulado (#47) e o painel da #48, em andamento; o banco
-  (#52) é candidato a corte.
-- U6: em andamento. A suíte está verde; faltam os testes do painel e o registro dos defeitos (#25).
-- U7: começou em 25/11 com o `Dockerfile`. A hospedagem ainda não foi decidida
-  ([Ficha 8](ficha-08-release.md)).
+- U1 a U5: concluídas. O banco Neon (#52) foi cortado na M10 ([ADR-003](../adr/ADR-003-banco-sqlite.md)).
+- U6: concluída. 121 testes pytest e 177 Vitest no pipeline; defeitos #61 a #65 registrados (#25);
+  avaliação pelas [heurísticas de Nielsen](../heuristicas-nielsen.md) (#46).
+- U7: concluída. Site publicado na AWS em 02/12 (M11), release v1.0 em 02/12 e retomada testada
+  num notebook limpo em 05/12 ([Ficha 4](ficha-04-sustentacao.md)).
+
+A linha da U6 na tabela mostra o ponto a reforçar de 25/11; os itens dela foram resolvidos depois.
 
 ## Síntese
 
@@ -42,6 +43,7 @@ e Vitest a cada push na `develop` e na `main` e a cada PR
 Actions. Os defeitos DEF-01 e DEF-02 têm teste que impede a volta
 ([defeitos](../qualidade/defeitos-encontrados.md)).
 
-**Maior lacuna.** A sustentação (U7). O sistema ainda não está publicado, não tem tag de release e
-não há roteiro de retomada testado por outra pessoa. A [Ficha 4](ficha-04-sustentacao.md) detalha
-os itens.
+**Maior lacuna.** Em 25/11 era a sustentação (U7): sem publicação, sem release e sem roteiro de
+retomada. Em 05/12 os três existem. O que sobra é que ninguém de fora do projeto testou a retomada,
+e a acurácia em fotos reais (12 de 16) ficou abaixo da meta de 80%. A
+[Ficha 4](ficha-04-sustentacao.md) detalha a sustentação.
