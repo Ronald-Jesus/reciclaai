@@ -132,17 +132,17 @@ Ficam fora do Git: `venv/`, `model/`, `dataset/`, `dataset_raw/`, `frontend/node
 Tudo na `develop`; ao fim de cada issue, PR `develop` → `main` com `Closes #N`, merge só com o CI
 verde. Detalhes e exemplos em [fluxo-git.md](gestao/fluxo-git.md).
 
-## 10. Pendências conhecidas (02/12/2026)
+## 10. Pendências conhecidas (05/12/2026)
 
 | Pendência | Issue | Situação |
 |---|---|---|
 | Publicar o site em HTTPS | #28 | Feito (M11): https://18-225-94-147.sslip.io na AWS EC2. Como atualizar: README, seção "Publicação na AWS" |
-| Release v1.0 do sistema | #29 | Só existe a pré-release `modelo-v1`, com o modelo |
+| Release v1.0 do sistema | #29 | Feito: [v1.0](https://github.com/Ronald-Jesus/reciclaai/releases/tag/v1.0), com o modelo anexado |
 | Banco PostgreSQL (Neon) com SQLite local | #52 | Cortado na M10 ([ADR-003](adr/ADR-003-banco-sqlite.md)). O sistema usa só SQLite |
-| Heurísticas de Nielsen | #46 | Aberta |
-| Linha do tempo da jornada e fichas do caderno | #8, #27 | Aberta |
-| Registro de defeitos | #25 | Defeitos registrados em #61 a #65; issue ainda aberta |
-| Indicadores, burndown e retomada | #26, #30, #31 | Documentos atualizados em 02/12; issues abertas |
-| Slides, estudo e ensaio | #32, #33, #34 | Abertas; defesa em 07/12/2026 |
-| Teste de retomada por outra pessoa | #30 | Sem registro: este roteiro ainda não foi executado por alguém de fora |
+| Heurísticas de Nielsen | #46 | Feito: [heuristicas-nielsen.md](heuristicas-nielsen.md) |
+| Linha do tempo da jornada e fichas do caderno | #8, #27 | Feito: [jornada.md](jornada.md) e [caderno](caderno/README.md) |
+| Registro de defeitos | #25 | Feito: defeitos #61 a #65 |
+| Indicadores, burndown e retomada | #26, #30, #31 | Feito; a semana S4 do [A09](gestao/A09-status-EVM.md) fecha em 07/12 |
+| Slides, estudo e ensaio | #32, #33, #34 | Slides prontos; estudo e ensaio até 06/12; defesa em 07/12/2026 |
+| Teste de retomada | #30 | Feito em 05/12/2026 por Ronald, num notebook limpo ([Ficha 4](caderno/ficha-04-sustentacao.md)). Ainda não foi executado por alguém de fora |
 | Limites da IA | — | 12 de 16 fotos reais certas com as 2 etapas; comida pode sair como papelão e sacos como papel ([resultados.md](modelo/resultados.md)) |

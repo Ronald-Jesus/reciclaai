@@ -99,7 +99,7 @@ cumprido nessas semanas.
 | R9 | Não disparou: os extras #47 e #48 começaram depois de #44 e #45 fecharem (13 e 14/11). Mas fecharam em 25/11 com #28, #29 e #52 ainda abertas | Datas das issues | Nenhum extra novo até a entrega |
 | R10 | Aberto. Sem endereço público em HTTPS, a câmera só funciona em `localhost` | #28 aberta | Testar a câmera no celular no ensaio, depois da decisão sobre a publicação |
 | R11 | Controlado. Testes de crédito e fonte passam | `frontend/src/dados/creditos.test.js`; `frontend/src/componentes/Rodape.test.jsx` | Nenhum |
-| R12 | **Diminuiu.** Desde 23/11 a equipe tem duas pessoas (M09). O roteiro de retomada existe desde 02/12 | [retomada.md](../retomada.md) | Retomada testada por outra pessoa (pendente, [A11](A11-aceite.md)) |
+| R12 | **Diminuiu.** Desde 23/11 a equipe tem duas pessoas (M09). O roteiro de retomada existe desde 02/12 | [retomada.md](../retomada.md) | Retomada testada num notebook limpo em 05/12, pelo autor; ninguém de fora testou ([A11](A11-aceite.md)) |
 | R13 | Aberto, com plano B pronto: o sistema roda no notebook pelo `venv` ou pelo Docker, com o modelo da pré-release `modelo-v1` | README, seções "Modelo de IA pronto" e "Rodar com Docker" | Testar o modo local num ensaio (#34) |
 | R14 | Data da prova: sem registro neste repositório. 30/11 foi feriado | sem registro | Nenhum |
 | R15 | Aberto (Alto). Nenhum ensaio registrado para medir o indicador | #33 e #34 abertas | Cada pessoa explica o próprio trabalho e o do outro nos ensaios |

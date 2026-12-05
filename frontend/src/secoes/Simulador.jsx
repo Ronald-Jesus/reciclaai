@@ -141,7 +141,7 @@ export default function Simulador() {
               <p className="saida__valor">
                 <Contagem valor={r.credito} formatar={reais} />
               </p>
-              <p className="saida__extra">por mês, em vouchers gastos no próprio local</p>
+              <p className="saida__extra">por mês, em vouchers para gastar no próprio local</p>
             </div>
             <div className="saida rc-card rc-card--filled">
               <p className="saida__rotulo">Em um ano</p>
@@ -156,6 +156,10 @@ export default function Simulador() {
           Conta: pessoas × quantas trazem × embalagens × {DIAS_POR_MES} dias. Valores por embalagem: PET{" "}
           {centavos(VALOR.pet)}, lata {centavos(VALOR.lata)}, vidro {centavos(VALOR.vidro)}. É uma simulação, não uma
           promessa.
+        </p>
+        <p className="sim__nota">
+          O voucher é o custo de trazer o cliente de volta. O retorno do local vem da compra que ele faz ao voltar e da
+          venda do material já separado.
         </p>
       </div>
     </section>

@@ -1,8 +1,5 @@
 # Jornada do projeto, de U1 a U7 (issue #8, Ficha 1)
 
-> **Nota.** O mapeamento das etapas U1 a U7 abaixo é provisório, baseado no quadro da jornada
-> mostrado em aula. Mapeamento a confirmar com o Caderno de Dinâmicas.
-
 Este documento conta o caminho do ReciclaAI do problema até o sistema. Cada etapa diz o que foi
 feito e por quê, aponta os artefatos que provam o trabalho, as issues, os pull requests e as
 datas, e explica como ela leva à etapa seguinte. As datas vêm do `git log` e das datas de
@@ -88,8 +85,8 @@ conjunto de issues do GitHub, criado por script.
 casos de uso da U4 são derivados das histórias (tabela UC × HU em [uml.md](arquitetura/uml.md)),
 e a matriz liga cada requisito ao diagrama que o atende.
 
-**Status:** em andamento. Histórias e requisitos concluídos em 08/11; a matriz está escrita e
-aguarda o merge do PR #56. Data planejada para fechar: 13/11/2026 (marco I1).
+**Status:** concluída. Histórias e requisitos em 08/11; a matriz entrou com o PR #56 e foi
+revisada em 02/12/2026.
 
 ## U4 · Projeto do sistema
 
@@ -124,8 +121,8 @@ M05 ([A10](gestao/A10-mudancas.md)), que absorveu a antiga issue #49 no #45.
 protótipo aprovado como referência visual, a construção da U5 segue um plano em partes, cada uma
 com issue, arquivos, testes e critério de pronto ([plano de construção](plano-de-construcao.md)).
 
-**Status:** concluída. O ADR-003 (PostgreSQL no Neon) é citado na arquitetura, mas ainda não
-existe; será escrito com a issue #52, na U5.
+**Status:** concluída. O [ADR-003](adr/ADR-003-banco-sqlite.md), escrito em 02/12/2026,
+registra o corte do Neon (#52, M10): o banco é só SQLite.
 
 ## U5 · Ambiente, implementação e versionamento
 
@@ -174,8 +171,8 @@ chegou a 93,51% de acurácia no conjunto de teste, acima da meta de 85% da issue
 (selfie, fotos 404, dataset) precisa de um teste que impeça a volta. A U6 organiza esses testes
 num plano, em casos de teste e no registro de defeitos.
 
-**Status:** em andamento. Data planejada para terminar a construção: 20/11/2026 (marco I2); o
-banco (#52) fica para 23 a 24/11.
+**Status:** concluída em 26/11/2026, com depósito e painel (#47, #48). O banco Neon (#52) foi
+cortado na M10, em 02/12/2026.
 
 ## U6 · Qualidade e testes
 
@@ -204,7 +201,7 @@ foram medidos em imagens do Kaggle.
 **Como leva à próxima etapa.** Com os testes verdes no pipeline e os defeitos conhecidos
 registrados, o sistema pode ser publicado e entregue com segurança, que é o objetivo da U7.
 
-**Status:** em andamento. Data planejada para fechar: 20/11/2026 (marco I2).
+**Status:** concluída em 02/12/2026, com os defeitos #61 a #65 registrados e a avaliação pelas heurísticas de Nielsen (#46).
 
 ## U7 · Sustentação e encerramento
 
@@ -214,19 +211,19 @@ release, escreve o roteiro de retomada, coleta o aceite e registra as lições a
 
 | Artefato | Issue(s) | PR | Data |
 |---|---|---|---|
-| Site publicado no Hugging Face Spaces | #28 | ainda não existe | planejada para 25/11/2026 |
-| Release v1.0 no GitHub | #29 | ainda não existe | planejada para 26/11/2026 |
-| Roteiro de retomada e ADRs finais | #30 | ainda não existe | planejada para 26 a 27/11/2026 |
-| [A11 · Termo de aceite](gestao/A11-aceite.md) (modelo iniciado em 08/11) | #30 | #54 (modelo) | planejada para 26 a 27/11/2026 |
-| [A12 · Lições aprendidas](gestao/A12-licoes.md) (iniciado em 08/11) | #30 | #54 (modelo) | planejada para 26 a 27/11/2026 |
-| Indicadores finais (burndown ou valor agregado, [A09](gestao/A09-status-EVM.md)) | #31 | ainda não existe | planejada para 27/11/2026 |
-| Slides, estudo para a arguição e ensaio | #32, #33, #34 | ainda não existe | antes da apresentação final (14/12/2026) |
+| Site publicado na AWS (https://18-225-94-147.sslip.io), mudança M11 | #28 | #67 | 02/12/2026 |
+| [Release v1.0](https://github.com/Ronald-Jesus/reciclaai/releases/tag/v1.0) no GitHub | #29 | #67 | 02/12/2026 |
+| [Roteiro de retomada](retomada.md), [ADR-003](adr/ADR-003-banco-sqlite.md) e teste de retomada num notebook limpo | #30 | #67 | 02/12/2026 (roteiro); 05/12/2026 (teste) |
+| [A11 · Termo de aceite](gestao/A11-aceite.md) (modelo iniciado em 08/11) | #30 | #54 (modelo), #67 | 05/12/2026 |
+| [A12 · Lições aprendidas](gestao/A12-licoes.md) (iniciado em 08/11) | #30 | #54 (modelo), #67 | 05/12/2026 |
+| Indicadores finais (burndown ou valor agregado, [A09](gestao/A09-status-EVM.md)) | #31 | #67 | 02/12/2026 (S4 fecha em 07/12) |
+| Slides, estudo para a arguição e ensaio | #32, #33, #34 | — | slides em 02/12; estudo e ensaio até 06/12; defesa em 07/12/2026 |
 
 **Como leva ao fim da jornada.** O aceite e o release fecham o produto; o roteiro de retomada e as
 lições deixam o caminho registrado para quem continuar. A apresentação final conta essa mesma
 jornada, da U1 à U7.
 
-**Status:** planejada. Marco I3, "Projeto concluído": 27/11/2026.
+**Status:** concluída em 05/12/2026. Marco I3, "Projeto concluído": 27/11/2026 na linha de base (atraso registrado em [A09](gestao/A09-status-EVM.md) e [A10](gestao/A10-mudancas.md)).
 
 ---
 
